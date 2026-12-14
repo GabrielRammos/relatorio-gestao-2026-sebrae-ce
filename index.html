@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Central de materiais · Relatório de Gestão 2026 · Sebrae/CE</title>
+<meta name="claude:search" content="Central que reúne os materiais do Relatório de Gestão 2026 do Sebrae/CE em seis etapas: diagnóstico, modelo, processo e papéis, coleta, alinhamento ao Nacional e comunicação. Cada material tem descrição, público e botões para abrir ou baixar. Página azul com logo Sebrae, cartões brancos, adaptada ao celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: barra azul com logo; capa azul; trilha de 6 etapas; cada etapa com cartões de material e botões de abrir/baixar. */
+:root{--azul:#1F2BFF;--azul2:#0A2FC8;--ceu:#40BAFF;--marinho:#0B1A6B;--bg:#F5FAFF;--sup:#fff;--sup2:#EDF5FF;--linha:#CFE2F6;--linha2:#E3EEFA;--tx:#1A1A1A;--tx2:#4A4F5C;--tx3:#7F93AD;--f:'Alegreya Sans',system-ui,-apple-system,Segoe UI,Arial,sans-serif;--r:10px;--sombra:0 1px 2px rgba(10,47,200,.06),0 6px 20px rgba(10,47,200,.06);--pad:max(20px,env(safe-area-inset-left,0px));color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 17px/1.5 var(--f)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--azul2)}
+.topo{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:linear-gradient(100deg,#0A2FC8,#1F2BFF 55%,#3B5BFF);box-shadow:0 2px 14px rgba(10,47,200,.25);padding:0 var(--pad)}
+.topo .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:64px}
+.topo img{height:34px;width:auto;display:block}
+.topo .uf{font:700 14px var(--f);letter-spacing:.14em;color:#CFE6FF;margin-left:-6px;align-self:flex-end;padding-bottom:17px}
+.topo .sep{width:1px;height:28px;background:rgba(255,255,255,.35)}
+.topo b{color:#fff;font:700 17px var(--f)}
+main{max-width:1160px;margin:0 auto;padding:28px var(--pad) 64px}
+.hero{position:relative;overflow:hidden;color:#fff;border-radius:16px;padding:36px 34px;background:linear-gradient(120deg,#0A2FC8,#1F2BFF 60%,#4A6BFF)}
+.hero::after{content:"";position:absolute;right:-60px;top:-40px;width:360px;height:230px;background:rgba(64,186,255,.35);transform:skewX(-20deg);border-radius:6px}
+.hero>*{position:relative;z-index:1}
+.eb{font:800 13px var(--f);letter-spacing:.12em;text-transform:uppercase;color:#9FDBFF;margin:0}
+h1{font:800 40px/1.08 var(--f);margin:8px 0 12px;max-width:18ch;letter-spacing:-.01em}
+.hero p.lead{color:#E3F0FF;font-size:19px;max-width:62ch;margin:0}
+.hero .nums{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.hero .nums b{display:block;font:800 30px/1 var(--f)}
+.hero .nums span{font-size:15px;color:#CFE6FF}
+.trilha{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:22px 0 8px}
+.trilha a{display:flex;align-items:center;gap:10px;background:var(--sup);border:1px solid var(--linha2);border-radius:var(--r);padding:12px 14px;text-decoration:none;color:var(--azul2);font:700 16px/1.2 var(--f);box-shadow:var(--sombra)}
+.trilha a:hover{border-color:var(--azul)}
+.trilha span{flex:none;width:28px;height:28px;border-radius:6px;background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:center;font:800 15px var(--f)}
+.etapa{margin-top:40px}
+.etapa>header{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.etapa>header .n{flex:none;width:40px;height:40px;border-radius:8px;background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:center;font:800 20px var(--f)}
+h2{font:800 27px/1.15 var(--f);color:var(--azul2);margin:0}
+.etapa>header p{margin:2px 0 0;color:var(--tx2);font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.card{position:relative;background:var(--sup);border:1px solid var(--linha2);border-radius:var(--r);box-shadow:var(--sombra);padding:22px 20px 20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card::before{content:"";position:absolute;top:0;left:20px;width:32px;height:4px;border-radius:0 0 3px 3px;background:var(--ceu)}
+.tp{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tipo{font:700 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--tx3)}
+.dest{font:700 13px var(--f);background:var(--sup2);color:var(--azul2);padding:2px 10px;border-radius:999px}
+h3{font:800 21px/1.2 var(--f);margin:0;color:var(--tx)}
+.card p{margin:0;color:var(--tx2);font-size:16.5px}
+.card p.quem{font-size:15.5px;color:var(--tx3)}
+.card p.quem b{color:var(--tx2)}
+.arqs{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.arqs a{display:block;font:500 14.5px var(--f);color:var(--azul2);background:var(--sup2);border-radius:6px;padding:6px 10px;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arqs a:hover{background:var(--azul);color:#fff}
+.bts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.bt{font:700 15.5px var(--f);text-decoration:none;border-radius:999px;border:1.5px solid var(--linha);color:var(--azul2);padding:7px 16px;background:var(--sup)}
+.bt:hover{border-color:var(--azul)}
+.bt.pri{background:var(--azul);border-color:var(--azul);color:#fff}
+.bt.pri:hover{background:var(--azul2);border-color:var(--azul2)}
+.nota{margin-top:40px;background:var(--sup2);border-radius:var(--r);padding:18px 20px;color:var(--tx2);font-size:16px}
+.nota b{color:var(--azul2)}
+.nota ul{margin:6px 0 0;padding-left:20px}
+.rodape{background:var(--marinho);color:#BFD3F5;font-size:15px;padding:30px var(--pad) calc(26px + env(safe-area-inset-bottom,0px))}
+.rodape .in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px 32px;align-items:start}
+.rodape img{height:44px;width:auto;display:block;margin-bottom:8px}
+.rodape b{display:block;color:#fff;font:700 16px var(--f)}
+.rodape p{margin:0}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--marinho);color:#fff;padding:10px 18px;border-radius:999px;font:500 15px var(--f);opacity:0;pointer-events:none;transition:.2s;max-width:calc(100% - 28px);text-align:center;z-index:20}.toast.on{opacity:1;transform:translate(-50%,0)}
+:focus-visible{outline:3px solid var(--ceu);outline-offset:2px}
+@media (max-width:980px){.trilha{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){
+ :root{--pad:max(14px,env(safe-area-inset-left,0px))}
+ body{font-size:16px}
+ .topo .in{min-height:56px;gap:10px}.topo img{height:28px}.topo .uf{font-size:12px;padding-bottom:14px}.topo b{font-size:15px}
+ main{padding-top:16px}
+ .hero{padding:24px 20px;border-radius:12px}.hero::after{width:200px;height:140px;right:-90px}
+ h1{font-size:30px}.hero p.lead{font-size:17px}.hero .nums{gap:18px}.hero .nums b{font-size:24px}
+ .trilha{grid-template-columns:1fr 1fr;gap:8px}.trilha a{font-size:15px;padding:10px}
+ h2{font-size:23px}.etapa{margin-top:32px}.etapa>header .n{width:34px;height:34px;font-size:17px}
+ .arqs{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="topo"><div class="in"><img src="assets/sebrae-logo-branco.svg" alt="Sebrae" width="62" height="34"><span class="sep" aria-hidden="true"></span><b>Relatório de Gestão 2026</b></div></header>
+<main>
+<section class="hero"><p class="eb">Sebrae Ceará · Relatório de Gestão 2026</p><h1>Central de materiais do Relatório de Gestão</h1>
+<p class="lead">Todos os materiais produzidos para o Relatório de Gestão 2026, organizados pela ordem do processo: do diagnóstico dos relatórios anteriores à comunicação dos resultados.</p>
+<div class="nums"><div><b>6</b><span>etapas</span></div><div><b>13</b><span>materiais</span></div><div><b>8</b><span>relatórios analisados</span></div><div><b>IN-TCU 104/2026</b><span>base normativa</span></div></div></section>
+<nav class="trilha" aria-label="Etapas"><a href="#diagnostico"><span>1</span>Diagnóstico</a><a href="#modelo"><span>2</span>Modelo do relatório</a><a href="#processo"><span>3</span>Processo e papéis</a><a href="#coleta"><span>4</span>Coleta de informações</a><a href="#nacional"><span>5</span>Alinhamento ao Nacional</a><a href="#comunicacao"><span>6</span>Comunicação dos resultados</a></nav><section class="etapa" id="diagnostico"><header><span class="n">1</span><div><h2>Diagnóstico</h2><p>Onde estamos depois de oito relatórios?</p></div></header><div class="cards"><article class="card"><div class="tp"><span class="tipo">PDF · 55 páginas</span></div><h3>Estudo comparativo dos Relatórios de Gestão 2018–2025</h3><p>Análise dos oito relatórios publicados pelo Sebrae/CE: estrutura, conteúdo, indicadores e aderência às normas do TCU, com escala de maturidade de 1 a 5. O capítulo 5 traz a matriz de conformidade com a IN-TCU nº 104/2026.</p><p class="quem"><b>Para quem:</b> Gestão, UIEO e UMC</p><div class="bts"><a class="bt pri" href="01-diagnostico/estudo-comparativo-relatorios-gestao-2018-2025.pdf" target="_blank" rel="noopener">Abrir</a><a class="bt" href="01-diagnostico/estudo-comparativo-relatorios-gestao-2018-2025.pdf" download data-dl="01-diagnostico/estudo-comparativo-relatorios-gestao-2018-2025.pdf" data-b64="" target="_blank" rel="noopener">Baixar</a><a class="bt" href="https://claude.ai/artifact/UtyKKhfGKKjV2iU3GZXpG1" target="_blank" rel="noopener">Versão editável online</a><a class="bt" href="https://claude.ai/artifact/TKgSudpWsg1d8vLWJV1Doy" target="_blank" rel="noopener">Apresentação-síntese (7 slides)</a></div></article><article class="card"><div class="tp"><span class="tipo">PDF · 5 páginas</span></div><h3>Compromissos de 2025 a retomar no Relatório de 2026</h3><p>Os 44 compromissos assumidos no relatório de 2025, com a unidade responsável. Cada um deve ter a situação informada no relatório de 2026.</p><p class="quem"><b>Para quem:</b> Unidades guardiãs e UIEO</p><div class="bts"><a class="bt pri" href="01-diagnostico/compromissos-2025-para-rg2026.pdf" target="_blank" rel="noopener">Abrir</a><a class="bt" href="01-diagnostico/compromissos-2025-para-rg2026.pdf" download data-dl="01-diagnostico/compromissos-2025-para-rg2026.pdf" data-b64="" target="_blank" rel="noopener">Baixar</a><a class="bt" href="https://claude.ai/artifact/JznujzZ9PDF7JKeaAs699p" target="_blank" rel="noopener">Planilha online</a></div></article></div></section><section class="etapa" id="modelo"><header><span class="n">2</span><div><h2>Modelo do relatório</h2><p>Como o relatório de 2026 deve ser organizado?</p></div></header><div class="cards"><article class="card"><div class="tp"><span class="tipo">PDF · 12 páginas</span><span class="dest">Estrutura de referência</span></div><h3>Modelo do Relatório de Gestão · versão estadual</h3><p>Estrutura do modelo nacional (GT2) em seis capítulos, com a fonte, o responsável e o prazo de cada seção no Sebrae/CE. Inclui papéis, calendário de 2027 e conferência final.</p><p class="quem"><b>Para quem:</b> UIEO, UMC e áreas que escrevem o relatório</p><div class="bts"><a class="bt pri" href="02-modelo/modelo-rg2026-versao-estadual.pdf" target="_blank" rel="noopener">Abrir</a><a class="bt" href="02-modelo/modelo-rg2026-versao-estadual.pdf" download data-dl="02-modelo/modelo-rg2026-versao-estadual.pdf" data-b64="" target="_blank" rel="noopener">Baixar</a></div></article><article class="card"><div class="tp"><span class="tipo">PDF · 44 páginas</span></div><h3>Modelo editorial do Relatório de Gestão 2026</h3><p>Proposta editorial e visual em nove capítulos, com páginas diagramadas, exemplos de gráficos e orientações de texto.</p><p class="quem"><b>Para quem:</b> UMC e UIEO</p><div class="bts"><a class="bt pri" href="02-modelo/modelo-editorial-rg2026-v3.pdf" target="_blank" rel="noopener">Abrir</a><a class="bt" href="02-modelo/modelo-editorial-rg2026-v3.pdf" download data-dl="02-modelo/modelo-editorial-rg2026-v3.pdf" data-b64="" target="_blank" rel="noopener">Baixar</a></div></article><article class="card"><div class="tp"><span class="tipo">PPTX · 35 slides</span></div><h3>Modelo editorial em PowerPoint</h3><p>O mesmo modelo editorial em arquivo editável, para ajustes de diagramação e apresentações.</p><p class="quem"><b>Para quem:</b> UMC</p><div class="bts"><a class="bt pri" href="02-modelo/modelo-editorial-rg2026.pptx" download data-dl="02-modelo/modelo-editorial-rg2026.pptx" data-b64="bin/02-modelo__modelo-editorial-rg2026.pptx.b64.txt">Baixar</a></div></article></div></section><section class="etapa" id="processo"><header><span class="n">3</span><div><h2>Processo e papéis</h2><p>Quem faz o quê, em que ordem e até quando?</p></div></header><div class="cards"><article class="card"><div class="tp"><span class="tipo">PDF · 12 páginas</span></div><h3>Fluxo de coleta, validação e aprovação</h3><p>Processo de elaboração em nove etapas, da abertura à publicação, com o caminho escritório → unidade guardiã → UIEO e os pontos de conferência.</p><p class="quem"><b>Para quem:</b> Todas as áreas envolvidas</p><div class="bts"><a class="bt pri" href="03-processo/fluxo-relatorio-gestao-2026.pdf" target="_blank" rel="noopener">Abrir</a><a class="bt" href="03-processo/fluxo-relatorio-gestao-2026.pdf" download data-dl="03-processo/fluxo-relatorio-gestao-2026.pdf" data-b64="" target="_blank" rel="noopener">Baixar</a></div></article><article class="card"><div class="tp"><span class="tipo">PDF · 10 páginas</span></div><h3>Papéis, regras e insumos</h3><p>Responsabilidades por etapa, regras de envio e o que cada área entrega: escritórios regionais, unidades guardiãs, UAF, demais áreas, UIEO, Auditoria e UMC.</p><p class="quem"><b>Para quem:</b> Todas as áreas envolvidas</p><div class="bts"><a class="bt pri" href="03-processo/papeis-e-fichas-relatorio-gestao-2026.pdf" target="_blank" rel="noopener">Abrir</a><a class="bt" href="03-processo/papeis-e-fichas-relatorio-gestao-2026.pdf" download data-dl="03-processo/papeis-e-fichas-relatorio-gestao-2026.pdf" data-b64="" target="_blank" rel="noopener">Baixar</a></div></article></div></section><section class="etapa" id="coleta"><header><span class="n">4</span><div><h2>Coleta de informações</h2><p>Com quais instrumentos as áreas enviam as informações?</p></div></header><div class="cards"><article class="card"><div class="tp"><span class="tipo">Sistema online · protótipo</span></div><h3>Sistema de Fichas · Relatório de Gestão 2026</h3><p>Preenchimento, envio, conferência, devolução e aprovação das fichas em um só ambiente, com painel de acompanhamento e exportação em CSV.</p><p class="quem"><b>Para quem:</b> Escritórios regionais, guardiãs, áreas estaduais e UIEO</p><div class="bts"><a class="bt pri" href="https://claude.ai/artifact/Nuyk6CTYaSJSFZD6vvWspn" target="_blank" rel="noopener">Abrir o sistema</a><a class="bt" href="https://github.com/GabrielRammos/relatorio-gestao-2026-sebrae-ce/tree/main/sistema-fichas" target="_blank" rel="noopener">Código e guia de replicação</a></div></article><article class="card"><div class="tp"><span class="tipo">PDF · 2 folhas</span></div><h3>Formulário A · Ficha do Escritório Regional</h3><p>Versão para impressão da ficha dos 12 escritórios: identificação, Raio-X do Território, números por eixo e destaques.</p><p class="quem"><b>Para quem:</b> Escritórios regionais</p><div class="bts"><a class="bt pri" href="04-coleta/formulario-A-ficha-do-escritorio-regional.pdf" target="_blank" rel="noopener">Abrir</a><a class="bt" href="04-coleta/formulario-A-ficha-do-escritorio-regional.pdf" download data-dl="04-coleta/formulario-A-ficha-do-escritorio-regional.pdf" data-b64="" target="_blank" rel="noopener">Baixar</a></div></article><article class="card"><div class="tp"><span class="tipo">PDF · 2 folhas</span></div><h3>Formulário B · Ficha da Unidade Guardiã</h3><p>Versão para impressão da ficha de cada eixo: recebimento dos blocos regionais, indicadores consolidados, programas e análise.</p><p class="quem"><b>Para quem:</b> Unidades guardiãs dos eixos</p><div class="bts"><a class="bt pri" href="04-coleta/formulario-B-ficha-da-unidade-guardia.pdf" target="_blank" rel="noopener">Abrir</a><a class="bt" href="04-coleta/formulario-B-ficha-da-unidade-guardia.pdf" download data-dl="04-coleta/formulario-B-ficha-da-unidade-guardia.pdf" data-b64="" target="_blank" rel="noopener">Baixar</a></div></article><article class="card"><div class="tp"><span class="tipo">DOCX · 8 arquivos</span></div><h3>Modelos de texto em Word</h3><p>Modelos com as seções esperadas e campos preenchíveis para as áreas estaduais.</p><p class="quem"><b>Para quem:</b> Áreas estaduais</p><ul class="arqs"><li><a href="04-coleta/modelos-word/RG2026_Modelo_UAIPP.docx" download data-dl="04-coleta/modelos-word/RG2026_Modelo_UAIPP.docx" data-b64="bin/04-coleta__modelos-word__RG2026_Modelo_UAIPP.docx.b64.txt">RG2026_Modelo_UAIPP.docx</a></li><li><a href="04-coleta/modelos-word/RG2026_Modelo_UCE.docx" download data-dl="04-coleta/modelos-word/RG2026_Modelo_UCE.docx" data-b64="bin/04-coleta__modelos-word__RG2026_Modelo_UCE.docx.b64.txt">RG2026_Modelo_UCE.docx</a></li><li><a href="04-coleta/modelos-word/RG2026_Modelo_UCN.docx" download data-dl="04-coleta/modelos-word/RG2026_Modelo_UCN.docx" data-b64="bin/04-coleta__modelos-word__RG2026_Modelo_UCN.docx.b64.txt">RG2026_Modelo_UCN.docx</a></li><li><a href="04-coleta/modelos-word/RG2026_Modelo_UGAI.docx" download data-dl="04-coleta/modelos-word/RG2026_Modelo_UGAI.docx" data-b64="bin/04-coleta__modelos-word__RG2026_Modelo_UGAI.docx.b64.txt">RG2026_Modelo_UGAI.docx</a></li><li><a href="04-coleta/modelos-word/RG2026_Modelo_UGC.docx" download data-dl="04-coleta/modelos-word/RG2026_Modelo_UGC.docx" data-b64="bin/04-coleta__modelos-word__RG2026_Modelo_UGC.docx.b64.txt">RG2026_Modelo_UGC.docx</a></li><li><a href="04-coleta/modelos-word/RG2026_Modelo_UAF.docx" download data-dl="04-coleta/modelos-word/RG2026_Modelo_UAF.docx" data-b64="bin/04-coleta__modelos-word__RG2026_Modelo_UAF.docx.b64.txt">RG2026_Modelo_UAF.docx</a></li><li><a href="04-coleta/modelos-word/RG2026_Modelo_Generico.docx" download data-dl="04-coleta/modelos-word/RG2026_Modelo_Generico.docx" data-b64="bin/04-coleta__modelos-word__RG2026_Modelo_Generico.docx.b64.txt">RG2026_Modelo_Generico.docx</a></li><li><a href="04-coleta/modelos-word/RG2026_Modelo_Aberto.docx" download data-dl="04-coleta/modelos-word/RG2026_Modelo_Aberto.docx" data-b64="bin/04-coleta__modelos-word__RG2026_Modelo_Aberto.docx.b64.txt">RG2026_Modelo_Aberto.docx</a></li></ul></article></div></section><section class="etapa" id="nacional"><header><span class="n">5</span><div><h2>Alinhamento ao Nacional</h2><p>O trabalho estadual conversa com o padrão do Sistema Sebrae?</p></div></header><div class="cards"><article class="card"><div class="tp"><span class="tipo">PDF · 4 páginas</span></div><h3>Nota comparativa: iniciativas do Sebrae/CE e materiais nacionais</h3><p>Compara o trabalho estadual com o Diagnóstico (GT1), o Modelo do Relatório de Gestão (GT2) e a Oficina de Prestação de Contas. Indica pontos convergentes, contribuições possíveis e ajustes de calendário, estrutura e governança.</p><p class="quem"><b>Para quem:</b> Gestão e UIEO</p><div class="bts"><a class="bt pri" href="05-alinhamento-nacional/nota-alinhamento-nacional.pdf" target="_blank" rel="noopener">Abrir</a><a class="bt" href="05-alinhamento-nacional/nota-alinhamento-nacional.pdf" download data-dl="05-alinhamento-nacional/nota-alinhamento-nacional.pdf" data-b64="" target="_blank" rel="noopener">Baixar</a><a class="bt" href="https://claude.ai/artifact/2zG2Ng7fGc85Czo2ZWUTzQ" target="_blank" rel="noopener">Versão online</a></div></article></div></section><section class="etapa" id="comunicacao"><header><span class="n">6</span><div><h2>Comunicação dos resultados</h2><p>Como mostrar a estratégia a colaboradores e à sociedade?</p></div></header><div class="cards"><article class="card"><div class="tp"><span class="tipo">Página interativa · versão 1</span></div><h3>Por um Ceará mais empreendedor · cidade 3D</h3><p>Apresentação didática em 3D da aplicação prática da estratégia do Ceará mais Empreendedor, para colaboradores e sociedade.</p><p class="quem"><b>Para quem:</b> Colaboradores e público externo</p><div class="bts"><a class="bt pri" href="06-comunicacao/cidade-3d/index.html">Abrir a cidade 3D</a></div></article></div></section>
+<div class="nota"><b>Como usar esta central</b><ul>
+<li>A estrutura de capítulos do relatório segue a versão estadual do modelo nacional (etapa 2). O modelo editorial serve de referência visual e de texto.</li>
+<li>"Baixar" salva o arquivo no computador. Os links "online" e o Sistema de Fichas abrem no Claude, apenas para quem tiver acesso compartilhado a cada página.</li>
+<li>O Sistema de Fichas é um protótipo e ainda não foi usado pelas áreas.</li></ul></div>
+</main>
+<footer class="rodape"><div class="in">
+<div><img src="assets/sebrae-logo-branco.svg" alt="Sebrae" width="80" height="44"><p>Sebrae Ceará · Central de materiais do Relatório de Gestão 2026</p></div>
+<div><b>Elaboração</b><p>Gabriel Ramos · Unidade de Marketing e Comercialização (UMC)</p></div>
+<div><b>Coordenação da coleta</b><p>Unidade de Inteligência Estratégica e Orçamentária (UIEO)</p></div>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+let dl=null;
+(async()=>{try{if(window.claude?.use)dl=await claude.use("downloads")}catch(e){}})();
+const toast=t=>{const el=document.getElementById("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),3500)};
+document.addEventListener("click",async ev=>{
+  const a=ev.target.closest("a[data-dl]");if(!a||!dl)return;
+  ev.preventDefault();
+  const nome=a.dataset.dl.split("/").pop();
+  try{
+    let data;
+    if(a.dataset.b64){const t=(await (await fetch(a.dataset.b64)).text()).trim();const bin=atob(t);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);data=u}
+    else{const r=await fetch(a.dataset.dl);if(!r.ok)throw {code:"fetch"};data=await r.blob()}
+    await dl.save({filename:nome,data});toast("Arquivo salvo: "+nome);
+  }catch(e){
+    if(e?.code==="declined")return;
+    if(e?.code==="rate_limited"){toast("Aguarde um instante e tente de novo.");return}
+    toast("Não foi possível baixar este arquivo aqui. Abra a página no navegador do computador.");
+  }
+});
+</script>
+</body></html>
