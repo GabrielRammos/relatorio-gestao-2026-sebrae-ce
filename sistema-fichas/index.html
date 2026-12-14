@@ -351,7 +351,7 @@ function inicio(){
   <h1>Fichas dos escritórios e das unidades guardiãs</h1>
   <p class="lead">Cada escritório regional preenche a Ficha do Escritório Regional (Formulário A). Cada unidade guardiã consolida o seu eixo na Ficha da Unidade Guardiã (Formulário B). A UIEO acompanha o andamento e confere as fichas no painel.</p>
   </section>
-  ${semBanco?`<div class="aviso err">Este acesso não conseguiu abrir o banco de dados. Abra o sistema pelo link do Claude, com a conta da organização, para preencher e salvar as fichas.</div>`:""}${modoLocal?`<div class="aviso">Versão de demonstração: as fichas preenchidas aqui ficam salvas apenas neste navegador e não são enviadas à UIEO.</div>`:""}
+  ${semBanco?`<div class="aviso err">Este acesso não conseguiu abrir o banco de dados. A coleta oficial é feita no Copilot.</div>`:""}${modoLocal?`<div class="aviso">Versão de demonstração: as fichas preenchidas aqui ficam salvas apenas neste navegador e não são enviadas à UIEO. A coleta oficial é feita no Copilot.</div>`:""}
   <div class="resumo">
     <div class="num"><b>${envA}/12</b><span>fichas de escritório enviadas</span></div>
     <div class="num"><b>${apA}/12</b><span>fichas de escritório aprovadas</span></div>
@@ -382,7 +382,7 @@ function visaoRegional(){
   const env=ERS.filter(([i])=>["enviada","aprovada"].includes(A[i]?.status)).length,ap=ERS.filter(([i])=>A[i]?.status==="aprovada").length,dev=ERS.filter(([i])=>A[i]?.status==="devolvida").length;
   $("#app").innerHTML=`<p class="eb">Visão regional · Formulário A</p><h1>Escritórios regionais</h1>
   <p class="lead">Cada escritório abre a sua ficha, preenche o Raio-X do Território, os números de cada eixo e os destaques, e envia à UIEO. A situação de cada parte aparece no cartão.</p>
-  ${semBanco?`<div class="aviso err">Este acesso não conseguiu abrir o banco de dados. Abra o sistema pelo link do Claude, com a conta da organização.</div>`:""}${modoLocal?`<div class="aviso">Versão de demonstração: as fichas preenchidas aqui ficam salvas apenas neste navegador e não são enviadas à UIEO.</div>`:""}
+  ${semBanco?`<div class="aviso err">Este acesso não conseguiu abrir o banco de dados. A coleta oficial é feita no Copilot.</div>`:""}${modoLocal?`<div class="aviso">Versão de demonstração: as fichas preenchidas aqui ficam salvas apenas neste navegador e não são enviadas à UIEO. A coleta oficial é feita no Copilot.</div>`:""}
   <div class="resumo"><div class="num"><b>${env}/12</b><span>fichas enviadas</span></div><div class="num"><b>${ap}/12</b><span>fichas aprovadas</span></div><div class="num"><b>${dev}</b><span>fichas devolvidas</span></div></div>
   <div class="cartoes">${ERS.map(([er,nome])=>{const a=A[er]||{};const p=progressoA(er);const c=a.conf||{};
     const mini=[["Raio-X",c.raiox?.status],...EIXOS_ER.map(e=>[EIXOS[e].sigla,c.blocos?.[e]?.status])].map(([l,s])=>`<span class="mini-st" title="${esc(l)}: ${esc(ST[s||"vazia"])}"><i class="c-${esc(s||"vazia")}"></i>${esc(l)}</span>`).join("");
@@ -401,7 +401,7 @@ function visaoEstadual(){
   const envA=ERS.filter(([i])=>["enviada","aprovada"].includes(A[i]?.status)).length;
   $("#app").innerHTML=`<p class="eb">Visão estadual · Formulário B</p><h1>Áreas estaduais</h1>
   <p class="lead">Cada unidade guardiã confere os blocos do seu eixo nas fichas dos escritórios, consolida os indicadores, relata os programas de 2026 e escreve a análise do eixo. A UIEO acompanha tudo no painel e aprova as fichas.</p>
-  ${semBanco?`<div class="aviso err">Este acesso não conseguiu abrir o banco de dados. Abra o sistema pelo link do Claude, com a conta da organização.</div>`:""}${modoLocal?`<div class="aviso">Versão de demonstração: as fichas preenchidas aqui ficam salvas apenas neste navegador e não são enviadas à UIEO.</div>`:""}
+  ${semBanco?`<div class="aviso err">Este acesso não conseguiu abrir o banco de dados. A coleta oficial é feita no Copilot.</div>`:""}${modoLocal?`<div class="aviso">Versão de demonstração: as fichas preenchidas aqui ficam salvas apenas neste navegador e não são enviadas à UIEO. A coleta oficial é feita no Copilot.</div>`:""}
   <div class="resumo"><div class="num"><b>${envA}/12</b><span>escritórios já enviaram</span></div><div class="num"><b>${env}/6</b><span>fichas das áreas enviadas</span></div><div class="num"><b>${ap}/6</b><span>fichas das áreas aprovadas</span></div></div>
   <div class="cartoes">${Object.entries(EIXOS).map(([e,E])=>{const b=B[e]||{};
     const conf=ERS.filter(([er])=>A[er]?.conf?.blocos?.[e]?.status==="aprovado").length,afazer=ERS.filter(([er])=>A[er]?.status==="enviada"&&A[er]?.conf?.blocos?.[e]?.status==="conferir").length;
