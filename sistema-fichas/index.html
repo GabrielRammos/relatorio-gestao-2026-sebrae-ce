@@ -1,0 +1,845 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sistema de Fichas · Relatório de Gestão 2026 · Sebrae/CE</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Sistema interno para preencher e conferir as fichas de coleta do Relatório de Gestão 2026. Escritórios regionais e áreas estaduais preenchem formulários com indicadores, programas e destaques; a unidade coordenadora confere, devolve ou aprova e exporta os dados em CSV. Visual limpo em azul Sebrae, com barra azul no topo, cartões claros e rodapé, adaptado a computador e celular; estilo de portal corporativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap">
+<style>
+/* Layout: barra azul fixa no topo; conteúdo em coluna de até 1120px; cartões claros com filete céu; tabelas roláveis no celular. Paleta e tipografia do Manual de Governança do Audiovisual (Sebrae/CE). */
+:root{
+  --azul:#1F2BFF; --azul2:#0A2FC8; --ceu:#40BAFF; --marinho:#0B1A6B;
+  --bg:#F5FAFF; --sup:#FFFFFF; --sup2:#EDF5FF; --linha:#CFE2F6; --linha2:#E3EEFA;
+  --tx:#1A1A1A; --tx2:#4A4F5C; --tx3:#7F93AD;
+  --acento:#1F2BFF; --acento-tx:#FFFFFF; --pre:#EDF5FF;
+  --ok:#1E7A46; --ok-bg:#DFF5E8; --warn:#8A5A00; --warn-bg:#FFF1CC; --err:#B3261E; --err-bg:#FDE3E0; --neu-bg:#EAF0F8; --neu:#4A4F5C;
+  --f:'Alegreya Sans',system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+  --r:8px; --sombra:0 1px 2px rgba(10,47,200,.06),0 6px 20px rgba(10,47,200,.06);
+  --pad:max(20px,env(safe-area-inset-left,0px));
+}
+:root,:root[data-theme="dark"]{color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.5 var(--f);margin:0;min-height:100vh;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--azul2)}
+
+/* ---------- topo ---------- */
+.topo{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;color:#fff;background:linear-gradient(100deg,#0A2FC8 0%,#1F2BFF 55%,#3B5BFF 100%);box-shadow:0 2px 14px rgba(10,47,200,.25);padding-inline:var(--pad) max(20px,env(safe-area-inset-right,0px))}
+.topo .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px 24px;min-height:68px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;min-width:0;padding-block:10px}
+.marca .m1{font:800 22px/1 var(--f);letter-spacing:.01em;white-space:nowrap}
+.marca .logo{height:36px;width:auto;display:block;flex:none}
+.marca .uf{font:700 15px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:#CFE6FF;margin-left:-4px;align-self:flex-end;padding-bottom:3px}
+.rodape .logo-rod{height:44px;width:auto;display:block;margin-bottom:10px}
+.marca .sep{width:1px;height:30px;background:rgba(255,255,255,.35)}
+.marca .m2{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.marca .m2 b{font:700 17px var(--f)}
+.marca .m2 small{font:400 14px var(--f);color:#CFE6FF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topo nav{display:flex;gap:4px;margin-left:auto}
+.topo nav a{color:#E3F0FF;text-decoration:none;font:700 16px var(--f);padding:8px 14px;border-radius:999px;white-space:nowrap}
+.topo nav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.topo nav a[aria-current="page"]{background:#fff;color:var(--azul2)}
+.perfil-tag{font:400 14px var(--f);color:#CFE6FF;width:100%;max-width:1120px;margin:0 auto;padding-bottom:8px}
+.perfil-tag:empty{display:none}
+.perfil-tag b{color:#fff;font-weight:700}
+
+/* ---------- base ---------- */
+main{flex:1;width:100%;max-width:1160px;margin:0 auto;padding:28px var(--pad) 72px}
+h1{font:800 34px/1.1 var(--f);color:var(--azul2);margin:4px 0 10px;text-wrap:balance;letter-spacing:-.01em}
+h2{font:800 23px/1.2 var(--f);color:var(--tx);margin:0;text-wrap:balance}
+h3{font:700 19px/1.25 var(--f);margin:0}
+.eb{font:800 13px var(--f);letter-spacing:.12em;text-transform:uppercase;color:var(--ceu)}
+p.eb:has(a){text-transform:none;letter-spacing:0;font:500 15px var(--f);color:var(--tx3)}
+p.eb a{color:var(--azul);text-decoration:underline;text-underline-offset:2px}
+.lead{color:var(--tx2);max-width:72ch;margin:0 0 22px;font-size:18.5px}
+.muted{color:var(--tx3);font-size:15px}
+a{color:var(--azul)}
+main>h2{margin-top:36px;margin-bottom:6px}
+main>h2::before{content:"";display:block;width:28px;height:4px;border-radius:2px;background:var(--ceu);margin-bottom:10px}
+
+button,.btn{font:700 16px var(--f);border-radius:999px;border:1.5px solid var(--linha);background:var(--sup);color:var(--azul2);padding:9px 18px;cursor:pointer;transition:background .15s,border-color .15s}
+button:hover{border-color:var(--azul)}
+button.pri{background:var(--acento);color:var(--acento-tx);border-color:var(--acento)}
+button.pri:hover{background:var(--azul2);border-color:var(--azul2)}
+button.ok{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+button.err{background:var(--err-bg);color:var(--err);border-color:transparent}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--ceu);outline-offset:2px}
+.chip{display:inline-block;font:700 13px var(--f);padding:3px 11px;border-radius:999px;white-space:nowrap}
+.c-rascunho,.c-vazia{background:var(--neu-bg);color:var(--neu)}
+.c-enviada,.c-conferir{background:var(--warn-bg);color:var(--warn)}
+.c-aprovada,.c-aprovado{background:var(--ok-bg);color:var(--ok)}
+.c-devolvida,.c-devolvido{background:var(--err-bg);color:var(--err)}
+
+/* ---------- capa do início ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;border-radius:16px;padding:34px 32px;margin-bottom:8px;background:linear-gradient(120deg,#0A2FC8 0%,#1F2BFF 60%,#4A6BFF 100%)}
+.hero::after{content:"";position:absolute;right:-60px;top:-40px;width:340px;height:220px;background:rgba(64,186,255,.35);transform:skewX(-20deg);border-radius:6px}
+.hero>*{position:relative;z-index:1}
+.hero .eb{color:#9FDBFF}
+.hero h1{color:#fff;font-size:38px;max-width:20ch}
+.hero .lead{color:#E3F0FF;margin:0}
+
+/* ---------- cartões ---------- */
+.perfis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:12px}
+.perfil,.cartao{position:relative;background:var(--sup);border:1px solid var(--linha2)!important;border-radius:var(--r);box-shadow:var(--sombra);padding:22px 20px 20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.perfil::before,.cartao::before{content:"";position:absolute;top:0;left:20px;width:32px;height:4px;border-radius:0 0 3px 3px;background:var(--ceu)}
+.perfil p{margin:0;color:var(--tx2);font-size:16px}
+.perfil select{width:100%}
+a.visao{text-decoration:none;color:var(--tx);transition:transform .15s,box-shadow .15s}
+a.visao:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(10,47,200,.14)}
+a.visao h3{font:800 24px var(--f);color:var(--azul2)}
+a.visao .ir{font-weight:800;color:var(--azul);margin-top:auto}
+.resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:22px 0}
+.num{background:var(--sup);border:1px solid var(--linha2);border-radius:var(--r);box-shadow:var(--sombra);padding:16px 18px}
+.num b{display:block;font:800 32px/1 var(--f);color:var(--azul);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.num span{font-size:15px;color:var(--tx2)}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:10px;padding:0;list-style:none;counter-reset:p}
+.passos li{counter-increment:p;background:var(--sup2);border-radius:var(--r);padding:16px 18px;font-size:16px;color:var(--tx2)}
+.passos li::before{content:counter(p);display:flex;align-items:center;justify-content:center;background:var(--azul);color:#fff;font:800 15px var(--f);width:28px;height:28px;border-radius:6px;margin-bottom:10px}
+.passos li b{color:var(--azul2)}
+.cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.cartao-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cartao p{margin:0}
+.cartao button{margin-top:auto;align-self:flex-start}
+.barra-p{height:8px;background:var(--neu-bg);border-radius:999px;overflow:hidden}
+.barra-p i{display:block;height:100%;background:linear-gradient(90deg,var(--azul),var(--ceu));border-radius:999px}
+.minis{display:flex;flex-wrap:wrap;gap:6px 12px}
+.mini-st{display:inline-flex;align-items:center;gap:5px;font:500 14px var(--f);color:var(--tx2)}
+.mini-st i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.mini-st i.c-vazia,.mini-st i.c-rascunho{background:var(--linha)}
+.mini-st i.c-conferir{background:var(--warn)}
+.mini-st i.c-aprovado{background:var(--ok)}
+.mini-st i.c-devolvido{background:var(--err)}
+
+/* ---------- ficha ---------- */
+.cab-ficha{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.estado{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.aviso{border-left:4px solid var(--warn);background:var(--warn-bg);color:var(--tx);padding:12px 16px;margin:12px 0;border-radius:0 var(--r) var(--r) 0}
+.aviso.err{border-color:var(--err);background:var(--err-bg)}
+.aviso.ok{border-color:var(--ok);background:var(--ok-bg)}
+.aviso ul{margin:6px 0 0;padding-left:20px}
+.sumario{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.sumario a{font:700 14px var(--f);text-decoration:none;background:var(--sup2);padding:5px 12px;border-radius:999px;color:var(--azul2)}
+.sumario a:hover{background:var(--azul);color:#fff}
+.parte{background:var(--sup);border:1px solid var(--linha2);border-radius:var(--r);box-shadow:var(--sombra);margin-top:18px;scroll-margin-top:96px;overflow:hidden}
+.parte>header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--linha2);flex-wrap:wrap}
+.parte>header .n{background:var(--azul);color:#fff;font:800 16px var(--f);width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex:none}
+.parte>header h2{font-size:21px;color:var(--azul2);flex:1 1 auto;min-width:0}
+.parte>header .d{color:var(--tx3);font-size:15px}
+.corpo{padding:18px 20px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.grade>.larga{grid-column:1/-1}
+label.f{display:flex;flex-direction:column;gap:5px;font:700 14px var(--f);color:var(--tx2);min-width:0}
+label.f.larga{grid-column:1/-1}
+input,select,textarea{font:400 17px var(--f);color:var(--tx);background:var(--sup);border:1.5px solid var(--linha);border-radius:6px;padding:8px 11px;width:100%;min-width:0;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px rgba(31,43,255,.15)}
+textarea{min-height:88px;resize:vertical;line-height:1.45}
+textarea.g{min-height:140px}
+input[readonly],.pre input{background:var(--pre);border-color:var(--linha2)}
+input:disabled,textarea:disabled,select:disabled{opacity:.75}
+.obr::after{content:" *";color:var(--err)}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-size:17px;color:var(--tx)}
+label.chk input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--azul)}
+.tabw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--linha2);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{font:700 13px var(--f);letter-spacing:.06em;text-transform:uppercase;text-align:left;color:#fff;background:var(--azul2);padding:10px;white-space:nowrap}
+td{border-bottom:1px solid var(--linha2);padding:8px 10px;vertical-align:top}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--sup2) 45%,transparent)}
+tbody tr:last-child td{border-bottom:none}
+td.ind{min-width:200px}
+td.ind b{display:block;font-size:16px}
+td.ind small{color:var(--tx3);font-size:14px;line-height:1.35;display:block}
+td input{min-width:96px}
+td.calc{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--azul2);font-weight:700}
+td.na{text-align:center}
+td.na input{width:18px;min-width:18px;height:18px;accent-color:var(--azul)}
+tr.na-on td:not(.ind):not(.na){opacity:.4}
+.painel td{vertical-align:middle}
+.painel td a{font-weight:700}
+.eixo{border-top:1px solid var(--linha2);padding:16px 0 6px}
+.eixo:first-child{border-top:none;padding-top:0}
+.eixo-h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.eixo-h .tag{font:800 14px var(--f);padding:4px 12px;border-radius:999px}
+.eixo-h p{margin:0;color:var(--tx2);font-size:16px;flex:1 1 300px}
+.dest{border:1px solid var(--linha2);background:var(--bg);border-radius:var(--r);padding:16px;margin-top:12px}
+.dest:first-child{margin-top:0}
+.conf-row{display:grid;grid-template-columns:210px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--linha2);align-items:start}
+.conf-row:first-child{border-top:none}
+.conf-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.barra-envio{position:sticky;bottom:0;z-index:5;background:color-mix(in srgb,var(--sup) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--linha2);border-radius:var(--r);margin-top:24px;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 -6px 20px rgba(10,47,200,.10)}
+.salvo{font-size:15px;color:var(--tx3)}
+.vazio{background:var(--sup);border:1.5px dashed var(--linha);border-radius:var(--r);padding:30px;text-align:center;color:var(--tx2)}
+.eb a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
+
+/* ---------- rodapé ---------- */
+.rodape{background:var(--marinho);color:#BFD3F5;font-size:15px;line-height:1.5;padding:30px var(--pad) calc(26px + env(safe-area-inset-bottom,0px))}
+.rodape .in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px 32px}
+.rodape b{display:block;color:#fff;font:700 16px var(--f);margin-bottom:2px}
+.rodape p{margin:0}
+.rodape .base{max-width:1120px;margin:20px auto 0;padding-top:14px;border-top:1px solid rgba(191,211,245,.22);font-size:14px}
+
+/* ---------- telas menores ---------- */
+@media (max-width:900px){
+  .marca .m2 small{display:none}
+}
+@media (max-width:720px){
+  :root{--pad:max(14px,env(safe-area-inset-left,0px))}
+  body{font-size:16px}
+  .topo .in{min-height:0;gap:0}
+  .marca{padding-block:12px 6px}
+  .marca .logo{height:30px}.marca .uf{font-size:13px}.marca .sep{height:24px}.marca .m2 b{font-size:16px}
+  .topo nav{margin:0 calc(-1 * var(--pad));padding:0 var(--pad) 10px;width:calc(100% + 2 * var(--pad));overflow-x:auto;scrollbar-width:none}
+  .topo nav::-webkit-scrollbar{display:none}
+  .topo nav a{padding:6px 12px;font-size:15px}
+  main{padding-top:18px}
+  h1{font-size:27px}
+  .hero{padding:24px 20px;border-radius:12px}
+  .hero h1{font-size:28px}
+  .hero::after{width:200px;height:140px;right:-80px}
+  .lead{font-size:17px}
+  .resumo{grid-template-columns:1fr 1fr;gap:10px}
+  .num{padding:12px 14px}.num b{font-size:26px}
+  .corpo{padding:14px}
+  .parte>header{padding:12px 14px}
+  .parte>header .d{flex-basis:100%;margin-left:42px}
+  .conf-row{grid-template-columns:1fr;gap:6px}
+  .barra-envio{margin-inline:calc(-1 * var(--pad));border-radius:0;border-inline:none}
+  .barra-envio button{flex:1 1 auto}
+  input,select,textarea{font-size:16px}
+  th{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<header class="topo"><div class="in">
+  <a class="marca" href="#inicio"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIHdpZHRoPSI2MzAiIGhlaWdodD0iMzQ0IiB2aWV3Qm94PSIwIDAgNjMwIDM0NCI+CjxkZWZzPgo8Y2xpcFBhdGggaWQ9ImNsaXBfMSI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLC0xMDIzLDc0OSkiIGQ9Ik0xMDIzIDQwNUgxNjUzVjc0OUgxMDIzWiIgY2xpcC1ydWxlPSJldmVub2RkIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcF8yIj4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsLTEwMjMsNzQ5KSIgZD0iTTAgMEgxOTIwVjEwODBIMFoiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwXzUiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwtMTAyMyw3NDkpIiBkPSJNMCAwSDE5MjBWMTA4MEgwWiIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXBfNiI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLC0xMDIzLC0yODIuNzUpIiBkPSJNMCAwSDE0My4xNzZWNDguMjVIMFoiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwXzgiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCguOTk5OTk5OTcsMCwwLC0uOTk5OTQxMywtODg0LjUyNywtMjkwLjc4MDA0KSIgZD0iTTAgMEgxOTYuNTk5VjI3LjI1MTZIMFoiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwXzEwIj4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoLjk5OTk5OTgsMCwwLC0uOTk5OTQxMywtNDgzLjU5MSwtMjkwLjc4MDA0KSIgZD0iTTAgMEgxOTQuNzY0VjI3LjI1MTZIMFoiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwXzEyIj4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwMDUzLDAsMCwtLjk5OTk0MTMsLTI4My41MTUsLTI5MC43ODAwNCkiIGQ9Ik0wIDBIMTk2Ljc2OFYyNy4yNTE2SDBaIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcF8xNCI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KC45OTk5ODQ4LDAsMCwtLjk5OTk0MTMsLTgzLjc3NTAyOCwtMjkwLjc4MDA0KSIgZD0iTTAgMEgxOTYuNzY4VjI3LjI1MTZIMFoiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwXzE2Ij4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoLjk5OTk3OTUsMCwwLC0uOTk5OTQxMywxMTUuOTM5OTQsLTI5MC43ODAwNCkiIGQ9Ik0wIDBIMTk0Ljc2NFYyNy4yNTE2SDBaIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcF8xOCI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDEwMywwLDAsLS45OTk5NDEzLDMxNS4zNywtMjkwLjc4MDA0KSIgZD0iTTAgMEgxOTYuNzY4VjI3LjI1MTZIMFoiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwXzIwIj4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwMTAzLDAsMCwtLjk5OTk0MTMsNTE0Ljk0OTk4LC0yOTAuNzgwMDQpIiBkPSJNMCAwSDE5Ni43NjhWMjcuMjUxNkgwWiIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXBfMjIiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCguOTk5OTc4LDAsMCwtMS4wMDAwMDEsNzE1LjM3LC0yOTIuNjMpIiBkPSJNMCAwSDE4MS42MzRWMjUuNEgwWiIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXBfMjQiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCguOTk5OTk0OTYsMCwwLC0uOTk5OTQxMywtNjg3LjkyOCwtMjkwLjc4MDA0KSIgZD0iTTAgMEgxOTkuNzMyVjI3LjI1MTZIMFoiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcF8xKSI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwXzIpIj4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsNzk5Ljc5NzM5LDY2OS42NjQxKSIgZD0iTTAgMEgxMDMuMjAzVi03OS4zMzZILTE3Ljc5N1oiIGZpbGw9IiNGRkZGRkYiLz4KPC9nPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwtNjgwLjQyNzg4LC0zMzEpIiBkPSJNMCAwLTEwLjc0NS00OC4yNUgxODkuMjMzTDE5OS40NzcgMFoiIGZpbGw9IiNGRkZGRkYiLz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXBfNSkiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwzNzIuMDAzNjcsMzQyLjI5KSIgZD0iTTAgMCA3LjQ5OCAzNy4xNDZILTE5MS41MjRMLTE5OC42OCAwWk0xMi4yNjkgNTcuNTk0IDE5Ljc2NiA5NC4wNThILTE3OS41OTZMLTE4Ni43NTMgNTcuNTk0Wk0tMTE5LjYxNyAxNjIuMjE2Qy0xMTAuMDc1IDE2Mi4yMTYtMTA1LjMwNCAxNTguODA4LTEwNS4zMDQgMTUyLjY3NC0xMDUuMzA0IDE1MS42NTItMTA1LjMwNCAxNTAuNjI5LTEwNS42NDUgMTQ4LjkyNS0xMDcuMzQ5IDE0MC43NDYtMTEzLjQ4MyAxMzYuNjU3LTEyMy43MDYgMTM2LjY1N0gtMTQwLjc0NkwtMTM1LjI5MyAxNjIuMjE2Wk0xMDMuNiAyMDMuMTExSDEwMy45NDFMMTA4LjM3MSAxNTcuNzg1SDc4LjM4MlpNLTIuNzI2IDE3OS4yNTVDLTQuNDMgMTc4LjU3NC05LjIwMSAxNzguMjMzLTE1LjMzNSAxNzguMjMzSC0yNi41ODJMLTIxLjEyOSAyMDQuODE1SC05LjU0MkMtNC40MyAyMDQuODE1LS4zNDEgMjA0LjEzMyAyLjM4NiAyMDMuNDUyIDYuMTM0IDIwMi4wODggOC41MiAxOTkuNzAzIDguNTIgMTk0LjkzMiA4LjUyIDE5My45MDkgOC41MiAxOTIuODg3IDcuODM4IDE5MS41MjQgNi44MTYgMTg1LjM5IDMuMDY3IDE4MC45NTktMi43MjYgMTc5LjI1NU0tMTA5LjM5MyAyMDUuODM3Qy0xMDUuMzA0IDIwNS44MzctMTAyLjIzNyAyMDUuMTU1LTEwMC4xOTIgMjAzLjExMS05Ny44MDYgMjAxLjA2Ni05Ny4xMjUgMTk3LjY1OC05OC4xNDcgMTkzLjU2OS05OS41MTEgMTg4LjQ1Ny0xMDEuNTU1IDE4NS4zOS0xMDUuOTg1IDE4My4wMDQtMTA4LjM3MSAxODIuMzIzLTExMS40MzggMTgxLjY0MS0xMTYuODkxIDE4MS42NDFILTEzMS4yMDRMLTEyNi4wOTIgMjA1LjgzN1pNMjQuODc4IDExNi44OTFINTQuODY3TDY3LjEzNiAxMzguMDJIMTExLjA5OEwxMTQuMTY1IDExNi44OTFIMTQ4LjU4NUwxMjguMTM3IDIyNC4yNEg5MC45OTFaTTI2MC43MDUgMjI0LjU4SDE3OC4yMzNMMTU1LjA2IDExNi44OTFIMjM4LjU1M0wyNDIuOTg0IDEzNy42NzlIMTg5LjQ3OUwxOTQuNTkxIDE2MC44NTNIMjQ0LjAwNkwyNDguNDM2IDE4MS42NDFIMTk5LjM2MkwyMDMuNzkzIDIwMy43OTJIMjU2LjI3NFpNLTIzNS40ODUgMTM3LjY3OS0yMzAuNzE1IDE2MC44NTNILTE4MS4zTC0xNzYuODcgMTgxLjY0MUgtMjI1Ljk0M0wtMjIwLjgzMiAyMDMuNzkySC0xNjguNjkxTC0xNjQuMjYxIDIyNC41OEgtMjQ2LjczMkwtMjY5LjkwNiAxMTYuODkxSC0xODYuNDEyTC0xODEuOTgyIDEzNy42NzlaTTI1LjIxOSAxNDMuMTMyVjE1My4zNTVDMjUuMjE5IDE1OC44MDggMjQuMTk2IDE2Mi41NTcgMjIuMTUxIDE2NS4yODMgMTkuMDg0IDE2OC4wMSAxMy42MzIgMTY5LjcxMyA2LjEzNCAxNjkuNzEzVjE3MC4zOTVDMTIuOTUgMTcxLjQxNyAxOS4wODQgMTczLjQ2MiAyMy44NTYgMTc1Ljg0OCAzMS42OTQgMTc5LjkzNyAzNi44MDYgMTg2Ljc1MyAzOC41MDkgMTk1Ljk1NCAzOC44NSAxOTkuMDIxIDM5LjUzMiAyMDEuNzQ4IDM5LjUzMiAyMDQuMTMzIDM5LjUzMiAyMDkuNTg2IDM4LjE2OSAyMTMuMzM0IDM1LjQ0MiAyMTYuNzQzIDMyLjcxNiAyMjAuODMyIDI3LjI2NCAyMjMuMjE4IDIwLjQ0OCAyMjQuMjQgMTcuNzIxIDIyNC41OCAxMS45MjggMjI0LjkyMSAzLjA2NyAyMjQuOTIxSC00Ny43MUwtNzEuMjI1IDExNi44OTFILTQwLjIxM0wtMzEuMDEyIDE1OC44MDhILTE4LjA2MkMtMTMuNjMxIDE1OC44MDgtMTAuMjI0IDE1OC4xMjctOC44NiAxNTYuNzYzLTYuODE2IDE1NS4wNi02LjEzNCAxNTMuMzU1LTYuMTM0IDE0OS45NDgtNi4xMzQgMTQ4LjI0NC02LjEzNCAxNDUuNTE3LTYuNDc1IDE0MS4wODctNy44MzggMTI5LjE2LTguODYgMTIwLjY0LTguMTc5IDExNi44OTFIMjQuODc4QzIzLjg1NiAxMjAuOTggMjQuMTk2IDEyOS44NDEgMjUuMjE5IDE0My4xMzJNLTEyNi4wOTIgMTE2Ljg5MUMtMTEyLjEyIDExNi44OTEtMTAyLjIzNyAxMTguMjU0LTk1LjQyMSAxMjAuOTgtODkuMjg3IDEyNC4wNDgtODQuMTc1IDEyOC40NzgtODAuMDg1IDEzMy45MzEtNzYuMzM3IDEzOS43MjQtNzQuMjkyIDE0NS44NTgtNzQuMjkyIDE1Mi42NzQtNzQuMjkyIDE2My41NzktODEuNzkgMTcwLjM5NS05Ni4xMDIgMTczLjEyMUwtOTUuNDIxIDE3My40NjJDLTc5LjQwNCAxNzYuODctNjkuODYyIDE4NS4zOS02Ni43OTUgMTk3Ljk5OVYyMDMuNDUyQy02Ni43OTUgMjA4LjU2My02OC4xNTggMjEyLjk5NC03MS4yMjUgMjE2Ljc0My03NC45NzQgMjIwLjQ5MS04MC40MjYgMjIzLjIxOC04Ny41ODMgMjI0LjU4LTg4LjYwNSAyMjQuOTIxLTkwLjMwOSAyMjQuOTIxLTkyLjM1NCAyMjQuOTIxSC0xNTEuNjUxTC0xNzQuNDg0IDExNi44OTFaTS0yODEuNDkyIDE3My40NjJDLTI4NC41NTkgMTc1LjE2Ni0yOTAuNjk0IDE3Ny41NTEtMjk5LjIxNCAxNzkuNTk2TC0zMTcuOTU3IDE4NC43MDhDLTMyMy43NSAxODYuMDcxLTMyNi40NzcgMTg5LjEzOC0zMjYuNDc3IDE5Mi44ODdWMTk1LjI3MkMtMzI1Ljc5NSAxOTguMzQtMzI0LjA5MSAyMDEuMDY2LTMyMC42ODMgMjAzLjExMS0zMTcuOTU3IDIwNS4xNTUtMzE0LjIwOCAyMDYuMTc4LTMwOS43NzggMjA2LjE3OC0zMDIuMjggMjA2LjE3OC0yOTguMTkxIDIwMy4xMTEtMjk4LjE5MSAxOTYuNjM2LTI5OC4xOTEgMTk1LjI3Mi0yOTguMTkxIDE5My45MDktMjk5LjIxNCAxOTEuODY1SC0yNjguNTQyQy0yNjcuODYxIDE5NS45NTQtMjY3LjE3OSAxOTkuMDIxLTI2Ny4xNzkgMjAxLjQwNy0yNjcuMTc5IDIxNy4wODMtMjgwLjEyOSAyMjQuOTIxLTMwNS4zNDggMjI0LjkyMS0zMjAuMzQzIDIyNC45MjEtMzMyLjk1MiAyMjEuNTE0LTM0Mi40OTQgMjE0LjY5Ny0zNTAuNjczIDIwOC45MDQtMzU2LjEyNSAyMDEuNzQ4LTM1Ny44MjkgMTkyLjIwNi0zNTguNTExIDE5MC4xNjEtMzU4LjUxMSAxODcuNzc2LTM1OC41MTEgMTg2LjA3MS0zNTguNTExIDE3NS4xNjYtMzUxLjY5NSAxNjguMDEtMzM3LjcyMyAxNjMuOTJMLTMxMi44NDUgMTU3LjQ0NUMtMzA3LjM5MiAxNTYuMDgyLTMwNS4wMDcgMTU0LjAzNy0zMDUuMDA3IDE1MC4yODhMLTMwNS4zNDggMTQ3LjU2MkMtMzA3LjM5MiAxMzkuNzI0LTMxMy41MjYgMTM1LjYzNC0zMjQuMDkxIDEzNS42MzQtMzM0LjMxNSAxMzUuNjM0LTMzOS40MjcgMTM5LjcyNC0zMzkuNDI3IDE0Ny4yMjEtMzM5LjQyNyAxNDguMjQ0LTMzOS40MjcgMTQ5Ljk0OC0zMzguNzQ1IDE1MS45OTJILTM2OS4wNzVDLTM2OS40MTYgMTQ4LjI0NC0zNjkuNzU3IDE0NS41MTctMzY5Ljc1NyAxNDIuNzkxLTM2OS43NTcgMTM3LjMzOS0zNjguNzM0IDEzMi45MDgtMzY1LjY2NyAxMjkuMTYtMzU5Ljg3NCAxMjAuNjQtMzQ3LjYwNSAxMTYuODkxLTMyOS4yMDMgMTE2Ljg5MS0zMTQuODkgMTE2Ljg5MS0zMDIuOTYyIDExOS4yNzYtMjkzLjc2MSAxMjQuNzI5LTI4Mi44NTUgMTMwLjUyMi0yNzYuMzggMTM4LjcwMi0yNzMuOTk1IDE0OS45NDgtMjczLjMxMyAxNTIuNjc0LTI3My4zMTMgMTU1LjA2LTI3My4zMTMgMTU3LjQ0NS0yNzMuMzEzIDE2My45Mi0yNzUuNjk5IDE2OS43MTMtMjgxLjQ5MiAxNzMuNDYyTS0xMzkuNzI0IDI4My44NzgtMTQ3LjIyMSAyNDcuMDczSDUxLjhMNTkuNjM4IDI4My44NzhaTS0xMjcuNzk2IDM0MC43OS0xMzQuOTUzIDMwMy45ODVINjQuMDY5TDcxLjU2NiAzNDAuNzlaIiBmaWxsPSIjRkZGRkZGIi8+CjwvZz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcF82KSI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLC04NzkuODI0NDksLTMzMC44NzUpIiBkPSJNMCAwLTEwLjc0Mi00OC4xMjVILTE0My4xNzZWLjEyNVoiIGZpbGw9IiNGRkZGRkYiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcF84KSI+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXBfMTApIj4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcF8xMikiPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwXzE0KSI+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXBfMTYpIj4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcF8xOCkiPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwXzIwKSI+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXBfMjIpIj4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcF8yNCkiPgo8L2c+Cjwvc3ZnPg==" alt="Sebrae" width="66" height="36"><span class="sep" aria-hidden="true"></span><span class="m2"><b>Sistema de Fichas</b><small>Relatório de Gestão 2026</small></span></a>
+  <nav id="nav" aria-label="Navegação principal"><a href="#inicio">Início</a><a href="#regional">Visão regional</a><a href="#estadual">Visão estadual</a></nav>
+  <div class="perfil-tag" id="perfilTag"></div>
+</div></header>
+<main id="app"><div class="vazio">Carregando as fichas…</div></main>
+<footer class="rodape"><div class="in">
+  <div><img class="logo-rod" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIHdpZHRoPSI2MzAiIGhlaWdodD0iMzQ0IiB2aWV3Qm94PSIwIDAgNjMwIDM0NCI+CjxkZWZzPgo8Y2xpcFBhdGggaWQ9ImNsaXBfMSI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLC0xMDIzLDc0OSkiIGQ9Ik0xMDIzIDQwNUgxNjUzVjc0OUgxMDIzWiIgY2xpcC1ydWxlPSJldmVub2RkIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcF8yIj4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsLTEwMjMsNzQ5KSIgZD0iTTAgMEgxOTIwVjEwODBIMFoiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwXzUiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwtMTAyMyw3NDkpIiBkPSJNMCAwSDE5MjBWMTA4MEgwWiIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXBfNiI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLC0xMDIzLC0yODIuNzUpIiBkPSJNMCAwSDE0My4xNzZWNDguMjVIMFoiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwXzgiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCguOTk5OTk5OTcsMCwwLC0uOTk5OTQxMywtODg0LjUyNywtMjkwLjc4MDA0KSIgZD0iTTAgMEgxOTYuNTk5VjI3LjI1MTZIMFoiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwXzEwIj4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoLjk5OTk5OTgsMCwwLC0uOTk5OTQxMywtNDgzLjU5MSwtMjkwLjc4MDA0KSIgZD0iTTAgMEgxOTQuNzY0VjI3LjI1MTZIMFoiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwXzEyIj4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwMDUzLDAsMCwtLjk5OTk0MTMsLTI4My41MTUsLTI5MC43ODAwNCkiIGQ9Ik0wIDBIMTk2Ljc2OFYyNy4yNTE2SDBaIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcF8xNCI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KC45OTk5ODQ4LDAsMCwtLjk5OTk0MTMsLTgzLjc3NTAyOCwtMjkwLjc4MDA0KSIgZD0iTTAgMEgxOTYuNzY4VjI3LjI1MTZIMFoiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwXzE2Ij4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoLjk5OTk3OTUsMCwwLC0uOTk5OTQxMywxMTUuOTM5OTQsLTI5MC43ODAwNCkiIGQ9Ik0wIDBIMTk0Ljc2NFYyNy4yNTE2SDBaIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcF8xOCI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDEwMywwLDAsLS45OTk5NDEzLDMxNS4zNywtMjkwLjc4MDA0KSIgZD0iTTAgMEgxOTYuNzY4VjI3LjI1MTZIMFoiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwXzIwIj4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwMTAzLDAsMCwtLjk5OTk0MTMsNTE0Ljk0OTk4LC0yOTAuNzgwMDQpIiBkPSJNMCAwSDE5Ni43NjhWMjcuMjUxNkgwWiIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXBfMjIiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCguOTk5OTc4LDAsMCwtMS4wMDAwMDEsNzE1LjM3LC0yOTIuNjMpIiBkPSJNMCAwSDE4MS42MzRWMjUuNEgwWiIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXBfMjQiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCguOTk5OTk0OTYsMCwwLC0uOTk5OTQxMywtNjg3LjkyOCwtMjkwLjc4MDA0KSIgZD0iTTAgMEgxOTkuNzMyVjI3LjI1MTZIMFoiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcF8xKSI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwXzIpIj4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsNzk5Ljc5NzM5LDY2OS42NjQxKSIgZD0iTTAgMEgxMDMuMjAzVi03OS4zMzZILTE3Ljc5N1oiIGZpbGw9IiNGRkZGRkYiLz4KPC9nPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwtNjgwLjQyNzg4LC0zMzEpIiBkPSJNMCAwLTEwLjc0NS00OC4yNUgxODkuMjMzTDE5OS40NzcgMFoiIGZpbGw9IiNGRkZGRkYiLz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXBfNSkiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwzNzIuMDAzNjcsMzQyLjI5KSIgZD0iTTAgMCA3LjQ5OCAzNy4xNDZILTE5MS41MjRMLTE5OC42OCAwWk0xMi4yNjkgNTcuNTk0IDE5Ljc2NiA5NC4wNThILTE3OS41OTZMLTE4Ni43NTMgNTcuNTk0Wk0tMTE5LjYxNyAxNjIuMjE2Qy0xMTAuMDc1IDE2Mi4yMTYtMTA1LjMwNCAxNTguODA4LTEwNS4zMDQgMTUyLjY3NC0xMDUuMzA0IDE1MS42NTItMTA1LjMwNCAxNTAuNjI5LTEwNS42NDUgMTQ4LjkyNS0xMDcuMzQ5IDE0MC43NDYtMTEzLjQ4MyAxMzYuNjU3LTEyMy43MDYgMTM2LjY1N0gtMTQwLjc0NkwtMTM1LjI5MyAxNjIuMjE2Wk0xMDMuNiAyMDMuMTExSDEwMy45NDFMMTA4LjM3MSAxNTcuNzg1SDc4LjM4MlpNLTIuNzI2IDE3OS4yNTVDLTQuNDMgMTc4LjU3NC05LjIwMSAxNzguMjMzLTE1LjMzNSAxNzguMjMzSC0yNi41ODJMLTIxLjEyOSAyMDQuODE1SC05LjU0MkMtNC40MyAyMDQuODE1LS4zNDEgMjA0LjEzMyAyLjM4NiAyMDMuNDUyIDYuMTM0IDIwMi4wODggOC41MiAxOTkuNzAzIDguNTIgMTk0LjkzMiA4LjUyIDE5My45MDkgOC41MiAxOTIuODg3IDcuODM4IDE5MS41MjQgNi44MTYgMTg1LjM5IDMuMDY3IDE4MC45NTktMi43MjYgMTc5LjI1NU0tMTA5LjM5MyAyMDUuODM3Qy0xMDUuMzA0IDIwNS44MzctMTAyLjIzNyAyMDUuMTU1LTEwMC4xOTIgMjAzLjExMS05Ny44MDYgMjAxLjA2Ni05Ny4xMjUgMTk3LjY1OC05OC4xNDcgMTkzLjU2OS05OS41MTEgMTg4LjQ1Ny0xMDEuNTU1IDE4NS4zOS0xMDUuOTg1IDE4My4wMDQtMTA4LjM3MSAxODIuMzIzLTExMS40MzggMTgxLjY0MS0xMTYuODkxIDE4MS42NDFILTEzMS4yMDRMLTEyNi4wOTIgMjA1LjgzN1pNMjQuODc4IDExNi44OTFINTQuODY3TDY3LjEzNiAxMzguMDJIMTExLjA5OEwxMTQuMTY1IDExNi44OTFIMTQ4LjU4NUwxMjguMTM3IDIyNC4yNEg5MC45OTFaTTI2MC43MDUgMjI0LjU4SDE3OC4yMzNMMTU1LjA2IDExNi44OTFIMjM4LjU1M0wyNDIuOTg0IDEzNy42NzlIMTg5LjQ3OUwxOTQuNTkxIDE2MC44NTNIMjQ0LjAwNkwyNDguNDM2IDE4MS42NDFIMTk5LjM2MkwyMDMuNzkzIDIwMy43OTJIMjU2LjI3NFpNLTIzNS40ODUgMTM3LjY3OS0yMzAuNzE1IDE2MC44NTNILTE4MS4zTC0xNzYuODcgMTgxLjY0MUgtMjI1Ljk0M0wtMjIwLjgzMiAyMDMuNzkySC0xNjguNjkxTC0xNjQuMjYxIDIyNC41OEgtMjQ2LjczMkwtMjY5LjkwNiAxMTYuODkxSC0xODYuNDEyTC0xODEuOTgyIDEzNy42NzlaTTI1LjIxOSAxNDMuMTMyVjE1My4zNTVDMjUuMjE5IDE1OC44MDggMjQuMTk2IDE2Mi41NTcgMjIuMTUxIDE2NS4yODMgMTkuMDg0IDE2OC4wMSAxMy42MzIgMTY5LjcxMyA2LjEzNCAxNjkuNzEzVjE3MC4zOTVDMTIuOTUgMTcxLjQxNyAxOS4wODQgMTczLjQ2MiAyMy44NTYgMTc1Ljg0OCAzMS42OTQgMTc5LjkzNyAzNi44MDYgMTg2Ljc1MyAzOC41MDkgMTk1Ljk1NCAzOC44NSAxOTkuMDIxIDM5LjUzMiAyMDEuNzQ4IDM5LjUzMiAyMDQuMTMzIDM5LjUzMiAyMDkuNTg2IDM4LjE2OSAyMTMuMzM0IDM1LjQ0MiAyMTYuNzQzIDMyLjcxNiAyMjAuODMyIDI3LjI2NCAyMjMuMjE4IDIwLjQ0OCAyMjQuMjQgMTcuNzIxIDIyNC41OCAxMS45MjggMjI0LjkyMSAzLjA2NyAyMjQuOTIxSC00Ny43MUwtNzEuMjI1IDExNi44OTFILTQwLjIxM0wtMzEuMDEyIDE1OC44MDhILTE4LjA2MkMtMTMuNjMxIDE1OC44MDgtMTAuMjI0IDE1OC4xMjctOC44NiAxNTYuNzYzLTYuODE2IDE1NS4wNi02LjEzNCAxNTMuMzU1LTYuMTM0IDE0OS45NDgtNi4xMzQgMTQ4LjI0NC02LjEzNCAxNDUuNTE3LTYuNDc1IDE0MS4wODctNy44MzggMTI5LjE2LTguODYgMTIwLjY0LTguMTc5IDExNi44OTFIMjQuODc4QzIzLjg1NiAxMjAuOTggMjQuMTk2IDEyOS44NDEgMjUuMjE5IDE0My4xMzJNLTEyNi4wOTIgMTE2Ljg5MUMtMTEyLjEyIDExNi44OTEtMTAyLjIzNyAxMTguMjU0LTk1LjQyMSAxMjAuOTgtODkuMjg3IDEyNC4wNDgtODQuMTc1IDEyOC40NzgtODAuMDg1IDEzMy45MzEtNzYuMzM3IDEzOS43MjQtNzQuMjkyIDE0NS44NTgtNzQuMjkyIDE1Mi42NzQtNzQuMjkyIDE2My41NzktODEuNzkgMTcwLjM5NS05Ni4xMDIgMTczLjEyMUwtOTUuNDIxIDE3My40NjJDLTc5LjQwNCAxNzYuODctNjkuODYyIDE4NS4zOS02Ni43OTUgMTk3Ljk5OVYyMDMuNDUyQy02Ni43OTUgMjA4LjU2My02OC4xNTggMjEyLjk5NC03MS4yMjUgMjE2Ljc0My03NC45NzQgMjIwLjQ5MS04MC40MjYgMjIzLjIxOC04Ny41ODMgMjI0LjU4LTg4LjYwNSAyMjQuOTIxLTkwLjMwOSAyMjQuOTIxLTkyLjM1NCAyMjQuOTIxSC0xNTEuNjUxTC0xNzQuNDg0IDExNi44OTFaTS0yODEuNDkyIDE3My40NjJDLTI4NC41NTkgMTc1LjE2Ni0yOTAuNjk0IDE3Ny41NTEtMjk5LjIxNCAxNzkuNTk2TC0zMTcuOTU3IDE4NC43MDhDLTMyMy43NSAxODYuMDcxLTMyNi40NzcgMTg5LjEzOC0zMjYuNDc3IDE5Mi44ODdWMTk1LjI3MkMtMzI1Ljc5NSAxOTguMzQtMzI0LjA5MSAyMDEuMDY2LTMyMC42ODMgMjAzLjExMS0zMTcuOTU3IDIwNS4xNTUtMzE0LjIwOCAyMDYuMTc4LTMwOS43NzggMjA2LjE3OC0zMDIuMjggMjA2LjE3OC0yOTguMTkxIDIwMy4xMTEtMjk4LjE5MSAxOTYuNjM2LTI5OC4xOTEgMTk1LjI3Mi0yOTguMTkxIDE5My45MDktMjk5LjIxNCAxOTEuODY1SC0yNjguNTQyQy0yNjcuODYxIDE5NS45NTQtMjY3LjE3OSAxOTkuMDIxLTI2Ny4xNzkgMjAxLjQwNy0yNjcuMTc5IDIxNy4wODMtMjgwLjEyOSAyMjQuOTIxLTMwNS4zNDggMjI0LjkyMS0zMjAuMzQzIDIyNC45MjEtMzMyLjk1MiAyMjEuNTE0LTM0Mi40OTQgMjE0LjY5Ny0zNTAuNjczIDIwOC45MDQtMzU2LjEyNSAyMDEuNzQ4LTM1Ny44MjkgMTkyLjIwNi0zNTguNTExIDE5MC4xNjEtMzU4LjUxMSAxODcuNzc2LTM1OC41MTEgMTg2LjA3MS0zNTguNTExIDE3NS4xNjYtMzUxLjY5NSAxNjguMDEtMzM3LjcyMyAxNjMuOTJMLTMxMi44NDUgMTU3LjQ0NUMtMzA3LjM5MiAxNTYuMDgyLTMwNS4wMDcgMTU0LjAzNy0zMDUuMDA3IDE1MC4yODhMLTMwNS4zNDggMTQ3LjU2MkMtMzA3LjM5MiAxMzkuNzI0LTMxMy41MjYgMTM1LjYzNC0zMjQuMDkxIDEzNS42MzQtMzM0LjMxNSAxMzUuNjM0LTMzOS40MjcgMTM5LjcyNC0zMzkuNDI3IDE0Ny4yMjEtMzM5LjQyNyAxNDguMjQ0LTMzOS40MjcgMTQ5Ljk0OC0zMzguNzQ1IDE1MS45OTJILTM2OS4wNzVDLTM2OS40MTYgMTQ4LjI0NC0zNjkuNzU3IDE0NS41MTctMzY5Ljc1NyAxNDIuNzkxLTM2OS43NTcgMTM3LjMzOS0zNjguNzM0IDEzMi45MDgtMzY1LjY2NyAxMjkuMTYtMzU5Ljg3NCAxMjAuNjQtMzQ3LjYwNSAxMTYuODkxLTMyOS4yMDMgMTE2Ljg5MS0zMTQuODkgMTE2Ljg5MS0zMDIuOTYyIDExOS4yNzYtMjkzLjc2MSAxMjQuNzI5LTI4Mi44NTUgMTMwLjUyMi0yNzYuMzggMTM4LjcwMi0yNzMuOTk1IDE0OS45NDgtMjczLjMxMyAxNTIuNjc0LTI3My4zMTMgMTU1LjA2LTI3My4zMTMgMTU3LjQ0NS0yNzMuMzEzIDE2My45Mi0yNzUuNjk5IDE2OS43MTMtMjgxLjQ5MiAxNzMuNDYyTS0xMzkuNzI0IDI4My44NzgtMTQ3LjIyMSAyNDcuMDczSDUxLjhMNTkuNjM4IDI4My44NzhaTS0xMjcuNzk2IDM0MC43OS0xMzQuOTUzIDMwMy45ODVINjQuMDY5TDcxLjU2NiAzNDAuNzlaIiBmaWxsPSIjRkZGRkZGIi8+CjwvZz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcF82KSI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLC04NzkuODI0NDksLTMzMC44NzUpIiBkPSJNMCAwLTEwLjc0Mi00OC4xMjVILTE0My4xNzZWLjEyNVoiIGZpbGw9IiNGRkZGRkYiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcF84KSI+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXBfMTApIj4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcF8xMikiPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwXzE0KSI+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXBfMTYpIj4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcF8xOCkiPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwXzIwKSI+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXBfMjIpIj4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcF8yNCkiPgo8L2c+Cjwvc3ZnPg==" alt="Sebrae" width="88" height="48"><p>Sebrae Ceará · Relatório de Gestão 2026 · Sistema de Fichas, versão 1</p></div>
+  <div><b>Coordenação da coleta</b><p>Unidade de Inteligência Estratégica e Orçamentária (UIEO)</p></div>
+  <div><b>Base normativa</b><p>Instrução Normativa TCU nº 104/2026 · publicação do relatório até 31/03/2027</p></div>
+</div><div class="base">As informações são salvas automaticamente. Quem salva, envia, aprova ou devolve cada ficha fica registrado.</div></footer>
+
+<script>
+"use strict";
+/* ============================== dados de referência ============================== */
+const ERS=[["norte","Norte"],["ibiapaba","Ibiapaba"],["sertao-crateus","Sertão de Crateús"],["sertao-central","Sertão Central"],["centro-sul","Centro-Sul"],["cariri","Cariri"],["inhamuns","Inhamuns"],["jaguaribe","Jaguaribe"],["rmf","Metropolitana de Fortaleza"],["macico","Maciço de Baturité"],["litoral-leste","Litoral Leste"],["oeste","Oeste"]];
+const ERN=Object.fromEntries(ERS);
+const EIXOS={
+ AN:{nome:"Ambiente de Negócios",cor:"#2A4FDA",ink:"#fff",sigla:"UAIPP",guardia:"Unidade de Articulação Institucional e Políticas Públicas",
+  pergunta:"Como o Sebrae contribuiu para tornar o território mais favorável ao desenvolvimento dos pequenos negócios?",
+  inds:[["Políticas públicas","Políticas, regulamentações ou instrumentos criados ou aprimorados com apoio do Sebrae"],["Articulação institucional","Parcerias formalizadas ou iniciativas conjuntas com instituições públicas e privadas"],["Desenvolvimento territorial","Municípios em iniciativas estruturadas de desenvolvimento territorial (Cidade Empreendedora)"],["Compras públicas","Municípios com ações para ampliar a participação dos pequenos negócios e valores envolvidos"],["Sala do Empreendedor","Salas ativas no território e, se possível, a classificação de cada uma"],["Simplificação","Municípios com melhorias na abertura, formalização ou regularização de empresas"],["Gestão pública","Municípios beneficiados por ações estruturadas de melhoria do ambiente de negócios"],["Boas práticas","Municípios reconhecidos ou premiados, como no Prêmio Sebrae Prefeitura Empreendedora"]],
+  progs:["Cidade Empreendedora","Territórios Empreendedores","Territórios da Esperança","Prêmio Sebrae Prefeitura Empreendedora","Governança Empreendedora – Transformar Juntos 2026","Premiação Sala do Empreendedor","Comunidades Quilombolas"]},
+ CE:{nome:"Cultura Empreendedora",cor:"#F39D72",ink:"#0B2574",sigla:"UCE",guardia:"Unidade de Cultura Empreendedora",
+  pergunta:"Como o Sebrae estimulou o comportamento empreendedor, desenvolveu competências e fortaleceu a cultura empreendedora?",
+  inds:[["Educação empreendedora","Instituições de ensino em iniciativas estruturadas, por nível de ensino"],["Alcance educacional","Estudantes alcançados por projetos e programas"],["Formação de educadores","Professores e educadores capacitados"],["Empreendedorismo feminino","Mulheres em programas e ações de empreendedorismo feminino"]],
+  progs:["Sebrae Delas","Sebrae Plural","Seminário 50+","Educação Empreendedora","ConheCER 2026","Prêmio Sebrae Mulher de Negócios","Desafio Liga Jovem"]},
+ IN:{nome:"Rede dos Ecossistemas de Inovação",cor:"#8F85F4",ink:"#0B2574",sigla:"UGAI",guardia:"Unidade de Gestão dos Ambientes de Inovação",
+  pergunta:"Como o eixo e a regional fortaleceram conexões e capacidades de inovação do território?",
+  inds:[["Ecossistemas de inovação","Ecossistemas locais ou regionais com apoio estruturado do Sebrae em 2026"],["Governança","Comitês, fóruns ou grupos de governança acompanhados pelo Sebrae"],["Atores mobilizados","Universidades, empresas, governos, startups e entidades participantes"],["Ambientes de inovação","Hubs, incubadoras, aceleradoras, parques, laboratórios apoiados"],["Empreendedorismo inovador","Startups e negócios inovadores beneficiados"],["Conexões estratégicas","Iniciativas que aproximaram startups, empresas, ensino e governo"],["Conexões com o mercado","Startups em conexões com empresas, investidores ou clientes"],["Captação de recursos","Recursos captados por startups, ambientes ou projetos, quando houver evidência"]],
+  progs:["SebraeLab","Siará Tech Summit","Sebrae Developers","Comitê Estadual de Inovação","SiaráHub (obras e expectativas)","StartupNE","Prêmio Sebrae Startups"]},
+ RA:{nome:"Rede de Atendimento",cor:"#65B7FB",ink:"#0B2574",sigla:"UGC",guardia:"Unidade de Gestão do Cliente",
+  pergunta:"Como o Sebrae ampliou e qualificou sua presença nos territórios, facilitando o acesso a soluções e oportunidades?",
+  inds:[["Estrutura de atendimento","Unidades, agências, salas e estruturas ativas, por modalidade, e municípios cobertos"],["Atendimento presencial","Clientes únicos atendidos em estruturas e ações presenciais"],["Atendimento digital","Clientes únicos dos canais digitais, pelos critérios de atribuição territorial"],["Qualificação da rede","Profissionais da rede em formação ou atualização"],["Integração dos canais","Principais melhorias na continuidade, acessibilidade e qualidade da jornada"]],
+  progs:["Consolidado dos atendimentos (modalidade e canais)","Sebrae na Sua Empresa","Semana do MEI 2026","Histórias de Quem Atende"]},
+ CP:{nome:"Competitividade Empresarial",cor:"#90D275",ink:"#0B2574",sigla:"UCN",guardia:"Unidade de Competitividade dos Negócios",
+  pergunta:"Como o Sebrae tornou os pequenos negócios do território mais produtivos, inovadores, sustentáveis e competitivos?",
+  inds:[["Projetos estruturados","Empresas distintas em projetos, programas e soluções estruturadas"],["Gestão e produtividade","Negócios em consultorias e projetos de gestão, processos e eficiência"],["Inovação empresarial","Negócios em transformação digital e inovação; empresas que implantaram melhorias do ALI"],["Mercado","Empresas em novos mercados ou canais (Move + Vendas), feiras, rodadas, missões e marketplaces"],["Conexões Corporativas","Pequenos negócios conectados a médias e grandes empresas e cadeias produtivas"],["Evolução do faturamento","Variação do faturamento das empresas acompanhadas, quando houver dados"],["Negócios gerados","Valores negociados e vendas concretizadas, separadamente"],["Certificação","Empresas que conquistaram selos, certificações ou reconhecimentos"]],
+  progs:["Selo Sebrae de Qualidade Empresarial","Artesanato – TOP 100 e CriarCE","Internacionalização – Sebrae e Apex","Indicações Geográficas","Rotas Turísticas – Fórum Regional e BTM","Conexões Corporativas","Resultados dos Projetos Estruturados"]},
+ TO:{nome:"Transformação Organizacional",cor:"#0B2574",ink:"#fff",sigla:"UGPCO",guardia:"Unidade de Gestão de Pessoas e Cultura Organizacional, com apoio da UIEO",
+  pergunta:"Como o Sebrae fortaleceu sua capacidade institucional, suas equipes, processos e rede de parceiros?",
+  inds:[["Credenciados","Capacitações, credenciados capacitados, temas, editais e novos habilitados"],["Desenvolvimento de pessoas","Colaboradores em iniciativas de desenvolvimento"],["Qualificação profissional","Horas de capacitação oferecidas"],["Gestão de pessoas","Índice de clima organizacional"],["Modernização de processos","Processos revisados, simplificados ou automatizados"],["Transformação digital","Sistemas e soluções digitais implementados ou aprimorados"],["Sustentabilidade","Ações e resultados de gestão responsável de recursos"]],
+  progs:["Prêmio Sebrae de Jornalismo","Sebrae Consult","Reformas nas sedes do Sebrae","Gestão de Riscos"],soGuardia:true}
+};
+const EIXOS_ER=["AN","CE","IN","RA","CP"];
+const RAIOX=[["base","Base empresarial","Pequenos negócios no território"],["cli_pres","Clientes atendidos","Clientes únicos · presencial"],["cli_dig","Clientes atendidos","Clientes únicos · digital"],
+ ["emp_mei","Empresas atendidas","MEI"],["emp_me","Empresas atendidas","ME"],["emp_epp","Empresas atendidas","EPP"],["emp_pr","Empresas atendidas","Produtor rural"],["emp_art","Empresas atendidas","Artesão"],
+ ["atend","Engajamento","Total de atendimentos"],["recorr","Engajamento","% de clientes com mais de um atendimento"],["reb","Receita","REB – Receitas de Empresas Beneficiadas"],
+ ["recursos","Investimento","Recursos aplicados no território"],["novos_q","Novos clientes","Quantidade de clientes novos"],["novos_p","Novos clientes","% de clientes novos"]];
+const ANALISE=[["resposta","Resposta à pergunta-guia do eixo","Síntese de como o eixo respondeu à pergunta-guia em 2026, com os principais números"],["contexto","Atuação do Sebrae × contexto","O que foi resultado da atuação do Sebrae e o que veio do ambiente"],["territorios","Diferenças entre territórios","Por que alguns escritórios tiveram resultado diferente dos outros"],["desafios","Desafios e aprendizados","O que segue difícil e o que deve ser mantido"],["redirec","Redirecionamentos 2027","O que muda no próximo ciclo e por quê"],["compromissos","Compromissos de 2025 e riscos","Situação do que foi prometido no RG 2025 e riscos do eixo"],["destaques","Destaques do eixo (até três)","Para cada destaque: qual foi a realização, por que merece destaque e quais foram os resultados"]];
+const ST={rascunho:"Em preenchimento",enviada:"Enviada",devolvida:"Devolvida",aprovada:"Aprovada",vazia:"Não iniciada",conferir:"A conferir",aprovado:"Aprovado",devolvido:"Devolvido"};
+
+/* ============================== utilidades ============================== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const getp=(o,p)=>p.split(".").reduce((a,k)=>a==null?undefined:a[k],o);
+function setp(o,p,v){const ks=p.split(".");let a=o;ks.slice(0,-1).forEach(k=>{if(typeof a[k]!=="object"||a[k]===null)a[k]={};a=a[k]});a[ks.at(-1)]=v}
+function num(s){if(s==null)return NaN;if(typeof s==="number")return s;let t=String(s).replace(/R\$|%|\s/g,"").trim();if(!t)return NaN;
+  if(/,/.test(t))t=t.replace(/\./g,"").replace(",",".");else if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,"");
+  let m=t.match(/^-?\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN}
+const fmt=(n,d=0)=>isFinite(n)?n.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
+const pct=(a,b)=>isFinite(a)&&isFinite(b)&&b!==0?fmt((a/b-1)*100,1).replace(/^(?!-)/,"+")+"%":"—";
+const dataBR=iso=>{if(!iso)return"";const d=new Date(iso);return isNaN(d)?"":d.toLocaleDateString("pt-BR")+" "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})};
+const chip=(s)=>`<span class="chip c-${esc(s||"vazia")}">${esc(ST[s||"vazia"]||s)}</span>`;
+
+/* ============================== estado ============================== */
+let db=null,user=null,downloads=null,uid=null;
+const A={},B={},C={};       // fichasA/<er>, fichasB/<eixo>, fichasC/<área estadual>
+let carregadoA=false,carregadoB=false,semBanco=false;
+let perfil=(()=>{try{return JSON.parse(localStorage.getItem("rg26perfil")||"null")}catch(e){return null}})();
+function salvarPerfil(p){perfil=p;try{localStorage.setItem("rg26perfil",JSON.stringify(p))}catch(e){}renderTopo()}
+const pend={};let timer=null,ultimoSalvo=null,erroSalvo=null;
+
+function docRef(k){const [c,id]=k.split("/");return db.doc("fichas"+c+"/"+id)}
+function estado(k){const [c,id]=k.split("/");return c==="A"?A[id]:c==="B"?B[id]:C[id]}
+function marcar(k,path,v){(pend[k]??={})[path]=v;const s=estado(k);if(s)setp(s,path,v);clearTimeout(timer);timer=setTimeout(descarregar,800);mostrarSalvo("Salvando…")}
+async function gravar(k,obj){
+  const ref=docRef(k);
+  obj.atualizadoEm=new Date().toISOString(); if(uid)obj.atualizadoPor=uid;
+  try{await ref.update(obj)}catch(e){
+    if(e&&e.code==="invalid_argument"){const cur=await ref.get();if(!cur.exists){await ref.set(obj);return}}
+    throw e}
+}
+async function descarregar(){
+  const ks=Object.keys(pend);
+  for(const k of ks){const ch=pend[k];delete pend[k];const obj={};for(const p in ch)setp(obj,p,ch[p]);
+    try{await gravar(k,obj);ultimoSalvo=new Date();erroSalvo=null}catch(e){erroSalvo=e;for(const p in ch)(pend[k]??={})[p]??=ch[p]}}
+  mostrarSalvo()
+}
+function mostrarSalvo(t){const el=$("#salvo");if(!el)return;
+  if(t){el.textContent=t;return}
+  if(erroSalvo){el.textContent=erroSalvo.code==="quota_exceeded"?"Não foi possível salvar: o banco de dados está cheio. Avise a UIEO.":"Não foi possível salvar agora. As alterações continuam na tela; tentaremos de novo.";clearTimeout(timer);timer=setTimeout(descarregar,5000);return}
+  el.textContent=ultimoSalvo?"Salvo às "+ultimoSalvo.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"As alterações são salvas automaticamente"}
+
+/* ============================== nomes de pessoas ============================== */
+async function nomes(ids){ids=[...new Set(ids.filter(Boolean))];if(!user||!ids.length)return{};try{return await user.profiles(ids)}catch(e){return{}}}
+function pessoa(ps,id){return id?(ps[id]?.name||"Pessoa da organização"):""}
+
+/* ============================== perfil e topo ============================== */
+function perfilTexto(p){if(!p)return"";if(p.tipo==="er")return"Escritório "+ERN[p.id];if(p.tipo==="g")return EIXOS[p.id].sigla+" · "+EIXOS[p.id].nome;if(p.tipo==="c")return areaC(p.id).sigla;return"UIEO"}
+function renderTopo(){const t=$("#perfilTag");t.textContent="";if(perfil){t.append("Perfil: ");const b=document.createElement("b");b.textContent=perfilTexto(perfil);t.append(b)}
+  const r=rota();const vis=r.startsWith("er-")?"regional":(r.startsWith("g-")||r.startsWith("c-")||r==="painel")?"estadual":r;
+  $$("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+vis)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+const rota=()=>(location.hash||"#inicio").slice(1)||"inicio";
+
+/* ============================== roteamento ============================== */
+function render(){
+  renderTopo();const r=rota();const app=$("#app");window.scrollTo(0,0);
+  if(r.startsWith("er-")&&ERN[r.slice(3)])return fichaA(r.slice(3));
+  if(r.startsWith("g-")&&EIXOS[r.slice(2)])return fichaB(r.slice(2));
+  if(r.startsWith("c-")&&(r==="c-uaf"||C[r.slice(2)]))return fichaC(r.slice(2));
+  if(r==="painel")return painel();
+  if(r==="regional")return visaoRegional();
+  if(r==="estadual")return visaoEstadual();
+  return inicio();
+}
+window.addEventListener("hashchange",render);
+
+/* ============================== início ============================== */
+function inicio(){
+  const envA=ERS.filter(([i])=>["enviada","aprovada"].includes(A[i]?.status)).length, apA=ERS.filter(([i])=>A[i]?.status==="aprovada").length;
+  const ks=Object.keys(EIXOS), envB=ks.filter(k=>["enviada","aprovada"].includes(B[k]?.status)).length, apB=ks.filter(k=>B[k]?.status==="aprovada").length;
+  $("#app").innerHTML=`
+<section class="hero">
+  <p class="eb">Relatório de Gestão 2026 · Coleta de dados</p>
+  <h1>Fichas dos escritórios e das unidades guardiãs</h1>
+  <p class="lead">Cada escritório regional preenche a Ficha do Escritório Regional (Formulário A). Cada unidade guardiã consolida o seu eixo na Ficha da Unidade Guardiã (Formulário B). A UIEO acompanha o andamento e confere as fichas no painel.</p>
+  </section>
+  ${semBanco?`<div class="aviso err">Este acesso não conseguiu abrir o banco de dados. Abra o sistema pelo link do Claude, com a conta da organização, para preencher e salvar as fichas.</div>`:""}
+  <div class="resumo">
+    <div class="num"><b>${envA}/12</b><span>fichas de escritório enviadas</span></div>
+    <div class="num"><b>${apA}/12</b><span>fichas de escritório aprovadas</span></div>
+    <div class="num"><b>${envB}/6</b><span>fichas de guardiã enviadas</span></div>
+    <div class="num"><b>${apB}/6</b><span>fichas de guardiã aprovadas</span></div>
+  </div>
+  <h2>Escolha a visão</h2>
+  <div class="perfis visoes">
+    <a class="perfil visao" href="#regional"><span class="eb">Visão regional</span><h3>12 escritórios regionais</h3><p>Ficha do Escritório Regional (Formulário A): Raio-X do Território, números de cada eixo e até três destaques do ano.</p><span class="ir">Abrir a visão regional →</span></a>
+    <a class="perfil visao" href="#estadual" style="border-top-color:#65B7FB"><span class="eb">Visão estadual</span><h3>Áreas estaduais e UIEO</h3><p>Ficha da Unidade Guardiã (Formulário B): conferência dos blocos regionais, consolidação do eixo, programas e análise. Painel da UIEO.</p><span class="ir">Abrir a visão estadual →</span></a>
+  </div>
+  <h2 style="margin-top:32px">Como funciona</h2>
+  <ol class="passos">
+    <li><b>Preencher.</b> O escritório preenche a ficha. Tudo é salvo automaticamente e pode ser continuado depois.</li>
+    <li><b>Enviar.</b> Com os campos obrigatórios completos, o escritório envia. A ficha fica bloqueada para edição.</li>
+    <li><b>Conferir.</b> A UIEO confere o Raio-X; cada guardiã confere o bloco do seu eixo. Quem encontrar problema devolve com as pendências.</li>
+    <li><b>Consolidar.</b> A guardiã consolida o eixo com a soma dos escritórios, escreve a análise e envia à UIEO.</li>
+  </ol>
+  <p class="muted" style="margin-top:20px">Versão 1. Nesta versão, o perfil é definido pela ficha que a pessoa abre e fica guardado neste navegador. Quem salva e quem envia fica registrado em cada ficha.</p>`;
+}
+
+/* ============================== visão regional ============================== */
+const TOTAL_A=3+RAIOX.length*2+EIXOS_ER.reduce((s,e)=>s+EIXOS[e].inds.length,0);
+function progressoA(er){const a=A[er];if(!a||!a.atualizadoEm)return 0;return Math.round((TOTAL_A-pendenciasA(a).length)/TOTAL_A*100)}
+function stA(a){return a?.status||(a?.atualizadoEm?"rascunho":"vazia")}
+function visaoRegional(){
+  redesenhar=null;calcular=()=>{};
+  const env=ERS.filter(([i])=>["enviada","aprovada"].includes(A[i]?.status)).length,ap=ERS.filter(([i])=>A[i]?.status==="aprovada").length,dev=ERS.filter(([i])=>A[i]?.status==="devolvida").length;
+  $("#app").innerHTML=`<p class="eb">Visão regional · Formulário A</p><h1>Escritórios regionais</h1>
+  <p class="lead">Cada escritório abre a sua ficha, preenche o Raio-X do Território, os números de cada eixo e os destaques, e envia à UIEO. A situação de cada parte aparece no cartão.</p>
+  ${semBanco?`<div class="aviso err">Este acesso não conseguiu abrir o banco de dados. Abra o sistema pelo link do Claude, com a conta da organização.</div>`:""}
+  <div class="resumo"><div class="num"><b>${env}/12</b><span>fichas enviadas</span></div><div class="num"><b>${ap}/12</b><span>fichas aprovadas</span></div><div class="num"><b>${dev}</b><span>fichas devolvidas</span></div></div>
+  <div class="cartoes">${ERS.map(([er,nome])=>{const a=A[er]||{};const p=progressoA(er);const c=a.conf||{};
+    const mini=[["Raio-X",c.raiox?.status],...EIXOS_ER.map(e=>[EIXOS[e].sigla,c.blocos?.[e]?.status])].map(([l,s])=>`<span class="mini-st" title="${esc(l)}: ${esc(ST[s||"vazia"])}"><i class="c-${esc(s||"vazia")}"></i>${esc(l)}</span>`).join("");
+    return `<article class="cartao"><div class="cartao-h"><h3>${esc(nome)}</h3>${chip(stA(a))}</div>
+      <div class="barra-p" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100" aria-label="Preenchimento de ${esc(nome)}"><i style="width:${p}%"></i></div>
+      <p class="muted">${p}% dos campos obrigatórios · ${esc(a.envio?.em?"enviada em "+dataBR(a.envio.em):(a.atualizadoEm?"alterada em "+dataBR(a.atualizadoEm):"não iniciada"))}</p>
+      <div class="minis">${mini}</div>
+      <button class="pri" data-abrir-er="${er}">Abrir a ficha</button></article>`}).join("")}</div>`;
+  $$("[data-abrir-er]").forEach(b=>b.onclick=()=>{const er=b.dataset.abrirEr;salvarPerfil({tipo:"er",id:er});location.hash="er-"+er});
+}
+
+/* ============================== visão estadual ============================== */
+function visaoEstadual(){
+  redesenhar=null;calcular=()=>{};
+  const ks=Object.keys(EIXOS),env=ks.filter(k=>["enviada","aprovada"].includes(B[k]?.status)).length,ap=ks.filter(k=>B[k]?.status==="aprovada").length;
+  const envA=ERS.filter(([i])=>["enviada","aprovada"].includes(A[i]?.status)).length;
+  $("#app").innerHTML=`<p class="eb">Visão estadual · Formulário B</p><h1>Áreas estaduais</h1>
+  <p class="lead">Cada unidade guardiã confere os blocos do seu eixo nas fichas dos escritórios, consolida os indicadores, relata os programas de 2026 e escreve a análise do eixo. A UIEO acompanha tudo no painel e aprova as fichas.</p>
+  ${semBanco?`<div class="aviso err">Este acesso não conseguiu abrir o banco de dados. Abra o sistema pelo link do Claude, com a conta da organização.</div>`:""}
+  <div class="resumo"><div class="num"><b>${envA}/12</b><span>escritórios já enviaram</span></div><div class="num"><b>${env}/6</b><span>fichas das áreas enviadas</span></div><div class="num"><b>${ap}/6</b><span>fichas das áreas aprovadas</span></div></div>
+  <div class="cartoes">${Object.entries(EIXOS).map(([e,E])=>{const b=B[e]||{};
+    const conf=ERS.filter(([er])=>A[er]?.conf?.blocos?.[e]?.status==="aprovado").length,afazer=ERS.filter(([er])=>A[er]?.status==="enviada"&&A[er]?.conf?.blocos?.[e]?.status==="conferir").length;
+    return `<article class="cartao" style="border-top-color:${E.cor}"><div class="cartao-h"><div><span class="eb">${esc(E.sigla)}</span><h3>${esc(E.nome)}</h3></div>${chip(stA(b))}</div>
+      <p class="muted">${E.soGuardia?"Eixo sem blocos regionais: os números vêm da própria área.":`Blocos dos escritórios: ${envA}/12 recebidos · ${conf}/12 aprovados${afazer?` · <b>${afazer} a conferir</b>`:""}`}</p>
+      <p class="muted">${esc(b.envio?.em?"Ficha enviada em "+dataBR(b.envio.em):(b.atualizadoEm?"Ficha alterada em "+dataBR(b.atualizadoEm):"Ficha não iniciada"))}</p>
+      <button class="pri" data-abrir-g="${e}">Abrir a ficha da área</button></article>`}).join("")}
+    <article class="cartao" style="border-top-color:#0B2574"><div class="cartao-h"><div><span class="eb">UIEO</span><h3>Painel de acompanhamento</h3></div></div>
+      <p class="muted">Situação das 18 fichas, conferência do Raio-X, aprovação das fichas e exportação dos dados em CSV.</p>
+      <button class="pri" id="abrirPainel">Abrir o painel da UIEO</button></article></div>
+  <h2 style="margin:32px 0 6px">Outras áreas estaduais</h2>
+  <p class="lead">A UAF preenche as informações orçamentárias, financeiras e contábeis. As demais áreas (pessoas, governança, ouvidoria, jurídico, comunicação, tecnologia e outras) usam a ficha geral, com entregas, indicadores, resultados e itens de transparência.</p>
+  <div class="cartoes">${["uaf",...Object.keys(C).filter(i=>i!=="uaf"&&C[i]?.area).sort()].map(id=>{const c=C[id]||{};const ar=areaC(id);
+    return `<article class="cartao" style="border-top-color:${id==="uaf"?"#0B2574":"#61B466"}"><div class="cartao-h"><div><span class="eb">${esc(ar.sigla)}</span><h3>${esc(ar.nome||ar.sigla)}</h3></div>${chip(stA(c))}</div>
+      <p class="muted">${id==="uaf"?"Capítulo 06 · Informações orçamentárias, financeiras e contábeis":"Ficha geral da área"}</p>
+      <p class="muted">${esc(c.envio?.em?"Ficha enviada em "+dataBR(c.envio.em):(c.atualizadoEm?"Ficha alterada em "+dataBR(c.atualizadoEm):"Ficha não iniciada"))}</p>
+      <button class="pri" data-abrir-c="${esc(id)}">Abrir a ficha da área</button></article>`}).join("")}
+    <article class="cartao" style="border-top-style:dashed"><div class="cartao-h"><div><span class="eb">Nova área</span><h3>Cadastrar área estadual</h3></div></div>
+      <label class="f"><span>Sigla</span><input id="novaSigla" maxlength="20" placeholder="Ex.: UJC"></label>
+      <label class="f"><span>Nome da unidade</span><input id="novoNome" maxlength="120" placeholder="Ex.: Unidade Jurídica e de Compliance"></label>
+      <p class="muted" id="novaMsg"></p><button id="novaArea">Cadastrar e abrir a ficha</button></article></div>`;
+  $$("[data-abrir-g]").forEach(b=>b.onclick=()=>{const e=b.dataset.abrirG;salvarPerfil({tipo:"g",id:e});location.hash="g-"+e});
+  $$("[data-abrir-c]").forEach(b=>b.onclick=()=>{const id=b.dataset.abrirC;salvarPerfil({tipo:"c",id});location.hash="c-"+id});
+  $("#novaArea").onclick=async()=>{const sig=$("#novaSigla").value.trim(),nome=$("#novoNome").value.trim(),m=$("#novaMsg");const id=slug(sig);
+    if(!id){m.textContent="Informe a sigla da área.";$("#novaSigla").focus();return}
+    if(!nome){m.textContent="Informe o nome da unidade.";$("#novoNome").focus();return}
+    if(id==="uaf"||C[id]?.area||Object.values(EIXOS).some(E=>slug(E.sigla)===id)){m.textContent="Essa área já tem ficha no sistema.";return}
+    if(!db){m.textContent="O banco de dados não está disponível neste acesso.";return}
+    try{await db.doc("fichasC/"+id).set({area:{sigla:sig,nome},criadoEm:new Date().toISOString(),criadoPor:uid||null});C[id]={area:{sigla:sig,nome}};salvarPerfil({tipo:"c",id});location.hash="c-"+id}
+    catch(e){m.textContent=e?.code==="quota_exceeded"?"O banco de dados está cheio.":"Não foi possível cadastrar agora. Tente de novo."}};
+  $("#abrirPainel").onclick=()=>{salvarPerfil({tipo:"uieo"});location.hash="painel"};
+}
+
+/* ============================== campos ============================== */
+// data-k = documento (A/<er> ou B/<eixo>); data-p = caminho do campo
+const inp=(k,p,o={})=>`<input id="${esc((k+"_"+p).replace(/[^\w-]/g,"_"))}" data-k="${k}" data-p="${p}" ${o.ro?"readonly":""} ${o.type?`type="${o.type}"`:""} ${o.ph?`placeholder="${esc(o.ph)}"`:""} ${o.lab?`aria-label="${esc(o.lab)}"`:""}>`;
+const txa=(k,p,o={})=>`<textarea id="${esc((k+"_"+p).replace(/[^\w-]/g,"_"))}" data-k="${k}" data-p="${p}" class="${o.g?"g":""}" ${o.ph?`placeholder="${esc(o.ph)}"`:""} ${o.lab?`aria-label="${esc(o.lab)}"`:""}></textarea>`;
+const sel=(k,p,ops,o={})=>`<select id="${esc((k+"_"+p).replace(/[^\w-]/g,"_"))}" data-k="${k}" data-p="${p}" ${o.lab?`aria-label="${esc(o.lab)}"`:""}><option value="">—</option>${ops.map(x=>`<option>${esc(x)}</option>`).join("")}</select>`;
+const fld=(rot,html,o={})=>`<label class="f ${o.larga?"larga":""}"><span class="${o.obr?"obr":""}">${esc(rot)}</span>${html}</label>`;
+function sincronizar(){
+  $$("[data-k][data-p]").forEach(el=>{
+    if(el===document.activeElement)return;const k=el.dataset.k,p=el.dataset.p;if(pend[k]&&p in pend[k])return;
+    const v=getp(estado(k)||{},p);
+    if(el.type==="checkbox")el.checked=!!v;else{const s=v==null?"":String(v);if(el.value!==s)el.value=s}
+  });
+  calcular();
+}
+function ligarCampos(bloq){
+  $$("[data-k][data-p]").forEach(el=>{
+    if(el.readOnly)return;el.disabled=!!bloq(el);
+    const ev=el.type==="checkbox"||el.tagName==="SELECT"?"change":"input";
+    el.addEventListener(ev,()=>{const v=el.type==="checkbox"?el.checked:el.value;marcar(el.dataset.k,el.dataset.p,v);calcular()});
+  });
+}
+let calcular=()=>{};
+
+/* ============================== FICHA A · escritório ============================== */
+function erPode(f){return !f||!f.status||f.status==="rascunho"||f.status==="devolvida"}
+function pendenciasA(f){
+  const p=[];f=f||{};const id=f.ident||{};
+  if(!id.municipios)p.push(["p1","Parte 1: número de municípios"]);
+  if(!id.extracao)p.push(["p1","Parte 1: data de extração dos dados"]);
+  if(!id.responsavel)p.push(["p1","Parte 1: responsável (nome e cargo)"]);
+  RAIOX.forEach(([key,,ind])=>{const r=f.raiox?.[key]||{};if(!String(r.v26||"").trim())p.push(["p2","Raio-X: valor de 2026 de “"+ind+"”"]);else if(!String(r.fonte||"").trim())p.push(["p2","Raio-X: fonte de “"+ind+"”"])});
+  EIXOS_ER.forEach(e=>EIXOS[e].inds.forEach(([n],i)=>{const r=f.eixos?.[e]?.["i"+i]||{};if(!r.na&&!String(r.v26||"").trim())p.push(["p3",EIXOS[e].nome+": “"+n+"” (2026 ou não se aplica)"])}));
+  return p;
+}
+async function fichaA(er){
+  const k="A/"+er;A[er]??={};
+  const f=()=>A[er]||{};
+  const souER=perfil?.tipo==="er"&&perfil.id===er, souU=perfil?.tipo==="uieo", souG=perfil?.tipo==="g";
+  const app=$("#app");
+  const raioRows=RAIOX.map(([key,dim,ind],i)=>`<tr><td class="ind"><small>${esc(dim)}</small><b>${esc(ind)}</b></td>
+     <td>${inp(k,`raiox.${key}.v26`,{lab:ind+" 2026"})}</td><td>${inp(k,`raiox.${key}.v25`,{lab:ind+" 2025"})}</td><td class="calc" data-var="${key}">—</td>
+     <td>${inp(k,`raiox.${key}.fonte`,{lab:"Fonte de "+ind,ph:"Sistema ou painel"})}</td><td>${inp(k,`raiox.${key}.obs`,{lab:"Observação de "+ind})}</td></tr>`).join("");
+  const eixosHtml=EIXOS_ER.map(e=>{const E=EIXOS[e];return `<div class="eixo" id="eixo-${e}">
+    <div class="eixo-h"><span class="tag" style="background:${E.cor};color:${E.ink}"><span>${esc(E.nome)}</span></span><p>${esc(E.pergunta)}</p><span data-blococonf="${e}"></span></div>
+    <div class="tabw"><table><thead><tr><th>Indicador</th><th>2026</th><th>2025</th><th>Fonte</th><th>Evidência · observação</th><th>Não se aplica</th></tr></thead><tbody>
+    ${E.inds.map(([n,d],i)=>`<tr data-narow="${e}.i${i}"><td class="ind"><b>${esc(n)}</b><small>${esc(d)}</small></td><td>${inp(k,`eixos.${e}.i${i}.v26`,{lab:n+" 2026"})}</td><td>${inp(k,`eixos.${e}.i${i}.v25`,{lab:n+" 2025"})}</td><td>${inp(k,`eixos.${e}.i${i}.fonte`,{lab:"Fonte de "+n})}</td><td>${inp(k,`eixos.${e}.i${i}.evid`,{lab:"Evidência de "+n})}</td><td class="na"><input type="checkbox" data-k="${k}" data-p="eixos.${e}.i${i}.na" aria-label="${esc(n)}: não se aplica"></td></tr>`).join("")}
+    </tbody></table></div></div>`}).join("");
+  const destHtml=[1,2,3].map(n=>`<div class="dest"><h3>Destaque ${n}</h3><div class="grade" style="margin-top:10px">
+     ${fld("Qual foi a realização?",txa(k,`destaques.d${n}.realizacao`,{ph:"Breve descrição da iniciativa, conquista ou transformação"}),{larga:true})}
+     ${fld("Por que merece destaque?",txa(k,`destaques.d${n}.porque`,{ph:"Relevância estratégica para o território e para o Sebrae"}),{larga:true})}
+     ${fld("Quais foram os resultados?",txa(k,`destaques.d${n}.resultados`,{ph:"Principais números, evidências e benefícios gerados"}),{larga:true})}
+     ${fld("Eixo relacionado",sel(k,`destaques.d${n}.eixo`,Object.values(EIXOS).map(x=>x.nome)))}
+     ${fld("Evidência (documento, foto ou link)",inp(k,`destaques.d${n}.evidencia`))}
+     ${fld("Autorização de uso de nomes e imagens",sel(k,`destaques.d${n}.autorizacao`,["Sim, autorização obtida","Não há pessoas ou empresas citadas","Pendente"]))}
+  </div></div>`).join("");
+  app.innerHTML=`
+  <div class="cab-ficha"><div><p class="eb"><a href="#regional">Visão regional</a> › Formulário A · Ficha do Escritório Regional</p><h1>Escritório ${esc(ERN[er])}</h1>
+   <div class="estado" id="estadoA"></div></div>
+   <div class="sumario"><a href="#er-${er}" data-ir="p1">1 Identificação</a><a href="#er-${er}" data-ir="p2">2 Raio-X</a><a href="#er-${er}" data-ir="p3">3 Eixos</a><a href="#er-${er}" data-ir="p4">4 Destaques</a><a href="#er-${er}" data-ir="p5">5 Conferência</a></div></div>
+  <div id="avisosA"></div>
+  <section class="parte" id="p1"><header><span class="n"><span>1</span></span><h2>Identificação</h2><span class="d">uma vez</span></header><div class="corpo grade">
+    <label class="f pre"><span>Escritório regional</span><input readonly value="${esc(ERN[er])}"></label>
+    ${fld("Nº de municípios",inp(k,"ident.municipios",{ph:"Ex.: 12"}),{obr:true})}
+    <label class="f pre"><span>Período de referência</span><input readonly value="01/01/2026 a 31/12/2026"></label>
+    ${fld("Data de extração dos dados",inp(k,"ident.extracao",{type:"date"}),{obr:true})}
+    ${fld("Responsável (nome e cargo)",inp(k,"ident.responsavel"),{obr:true})}
+    ${fld("Municípios de abrangência",txa(k,"ident.lista",{ph:"Um município por linha"}),{larga:true})}
+  </div></section>
+  <section class="parte" id="p2"><header><span class="n"><span>2</span></span><h2>Raio-X do Território</h2><span class="d">núcleo comum aos 12 escritórios</span></header><div class="corpo">
+    <p class="muted" style="margin:0 0 10px">Valores de 2026 e fonte são obrigatórios. A variação é calculada automaticamente. Use números como 38.400, 42% ou R$ 1.900.000.</p>
+    <div class="tabw"><table><thead><tr><th>Indicador</th><th>2026</th><th>2025</th><th>Variação</th><th>Fonte</th><th>Observação</th></tr></thead><tbody>${raioRows}</tbody></table></div>
+    <div class="grade" style="margin-top:14px">${fld("Participação por município",txa(k,"raiox.distrib",{ph:"Um município por linha: município; nº de atendimentos"}),{larga:true})}</div>
+  </div></section>
+  <section class="parte" id="p3"><header><span class="n"><span>3</span></span><h2>Blocos dos eixos estratégicos</h2><span class="d">cinco eixos</span></header><div class="corpo">
+    <p class="muted" style="margin:0 0 10px">Informe os números do território em cada eixo. Sem atuação no território, marque “não se aplica”, sem deixar em branco. Transformação Organizacional é preenchido só pela unidade guardiã.</p>${eixosHtml}</div></section>
+  <section class="parte" id="p4"><header><span class="n"><span>4</span></span><h2>Destaques do ano</h2><span class="d">até três</span></header><div class="corpo">
+    <p class="muted" style="margin:0 0 10px">Iniciativas, conquistas ou resultados com números e evidência. Destaque sem número ou sem evidência não segue para o relatório.</p>${destHtml}</div></section>
+  <section class="parte" id="p5"><header><span class="n"><span>5</span></span><h2>Conferência</h2><span class="d">UIEO e unidades guardiãs</span></header><div class="corpo" id="confA"></div></section>
+  <div class="barra-envio"><span class="salvo" id="salvo"></span><span style="flex:1"></span><span id="acaoA"></span></div>`;
+  $$("[data-ir]").forEach(a=>a.onclick=ev=>{ev.preventDefault();$("#"+a.dataset.ir).scrollIntoView({behavior:"smooth"})});
+  ligarCampos(()=>!(souER&&erPode(f())));
+  calcular=()=>{
+    RAIOX.forEach(([key])=>{const c=$(`[data-var="${key}"]`);if(!c)return;const r=getp(f(),"raiox."+key)||{};c.textContent=pct(num(r.v26),num(r.v25))});
+    $$("[data-narow]").forEach(tr=>tr.classList.toggle("na-on",!!getp(f(),"eixos."+tr.dataset.narow+".na")));
+  };
+  const desenhar=async()=>{
+    const F=f();const st=F.status||"vazia";
+    const ps=await nomes([F.envio?.por,F.atualizadoPor,F.conf?.raiox?.por,F.conf?.geral?.por,...EIXOS_ER.map(e=>F.conf?.blocos?.[e]?.por)]);
+    // estado
+    const est=$("#estadoA");est.innerHTML=chip(st==="vazia"&&F.atualizadoEm?"rascunho":st);
+    const s1=document.createElement("span");s1.className="muted";
+    s1.textContent=F.envio?.em?`Enviada em ${dataBR(F.envio.em)} por ${pessoa(ps,F.envio.por)} · versão ${F.envio.versao||1}`:(F.atualizadoEm?`Última alteração em ${dataBR(F.atualizadoEm)}${F.atualizadoPor?" por "+pessoa(ps,F.atualizadoPor):""}`:"Ainda sem preenchimento");est.append(s1);
+    // avisos
+    const av=$("#avisosA");av.innerHTML="";
+    if(!perfil)av.innerHTML=`<div class="aviso">Escolha um perfil na <a href="#inicio">página inicial</a> para editar ou conferir esta ficha.</div>`;
+    else if(!souER&&!souU&&!souG)av.innerHTML=`<div class="aviso">Você está vendo a ficha de outro escritório. Para editar, entre com o perfil deste escritório.</div>`;
+    if(F.status==="devolvida"){const box=document.createElement("div");box.className="aviso err";box.innerHTML="<b>Ficha devolvida.</b> Corrija as pendências e envie de novo:";const ul=document.createElement("ul");
+      [["Raio-X",F.conf?.raiox],["Geral",F.conf?.geral],...EIXOS_ER.map(e=>[EIXOS[e].nome,F.conf?.blocos?.[e]])].forEach(([n,c])=>{if(c?.status==="devolvido"&&c.pend){const li=document.createElement("li");li.textContent=n+": "+c.pend;ul.append(li)}});box.append(ul);av.append(box)}
+    if(F.status==="aprovada")av.insertAdjacentHTML("beforeend",`<div class="aviso ok"><b>Ficha aprovada pela UIEO.</b></div>`);
+    // conferência
+    const cf=$("#confA");cf.innerHTML="";
+    const linhas=[["raiox","Raio-X do Território","UIEO",souU],...EIXOS_ER.map(e=>["blocos."+e,"Bloco "+EIXOS[e].nome,EIXOS[e].sigla,souG&&perfil.id===e]),["geral","Ficha completa","UIEO",souU]];
+    linhas.forEach(([path,nome,quem,pode])=>{
+      const c=getp(F.conf||{},path)||{};const s=c.status||(F.status==="enviada"?"conferir":(F.status==="aprovada"?"aprovado":"vazia"));
+      const row=document.createElement("div");row.className="conf-row";
+      row.innerHTML=`<div><h3>${esc(nome)}</h3><span class="muted">Confere: ${esc(quem)}</span></div><div><div class="estado">${chip(s)}<span class="muted quem"></span></div><p class="pd" style="margin:6px 0 0"></p></div>`;
+      if(c.por||c.em)$(".quem",row).textContent=`${pessoa(ps,c.por)}${c.em?" · "+dataBR(c.em):""}`;
+      if(c.pend)$(".pd",row).textContent="Pendências: "+c.pend;
+      if(pode&&F.status==="enviada"){
+        const area=document.createElement("div");area.className="conf-acoes";
+        const ta=document.createElement("textarea");ta.placeholder="Pendências (obrigatório para devolver)";ta.setAttribute("aria-label","Pendências de "+nome);ta.style.minHeight="60px";
+        const bOk=document.createElement("button");bOk.className="ok";bOk.textContent="Aprovar";
+        const bDev=document.createElement("button");bDev.className="err";bDev.textContent="Devolver ao escritório";
+        if(path==="geral"){const falta=[F.conf?.raiox?.status!=="aprovado"?"Raio-X":null,...EIXOS_ER.filter(e=>F.conf?.blocos?.[e]?.status!=="aprovado").map(e=>EIXOS[e].sigla)].filter(Boolean);
+          if(falta.length){bOk.disabled=true;bOk.title="Falta aprovar: "+falta.join(", ");const m=document.createElement("span");m.className="muted";m.textContent="Para aprovar a ficha, falta aprovar: "+falta.join(", ");area.append(m)}}
+        bOk.onclick=async()=>{const o={};setp(o,"conf."+path,{status:"aprovado",por:uid,em:new Date().toISOString(),pend:""});if(path==="geral")o.status="aprovada";await gravar(k,o).catch(()=>{})};
+        bDev.onclick=async()=>{if(!ta.value.trim()){ta.focus();ta.placeholder="Escreva as pendências para devolver";return}
+          const o={status:"devolvida"};setp(o,"conf."+path,{status:"devolvido",por:uid,em:new Date().toISOString(),pend:ta.value.trim()});await gravar(k,o).catch(()=>{})};
+        area.prepend(ta);area.append(bOk,bDev);$("div:last-child",row).append(area)}
+      cf.append(row)});
+    EIXOS_ER.forEach(e=>{const sp=$(`[data-blococonf="${e}"]`);if(sp){const c=F.conf?.blocos?.[e];sp.innerHTML=c?.status?chip(c.status):""}});
+    // ação
+    const ac=$("#acaoA");ac.innerHTML="";
+    if(souER&&erPode(F)){const b=document.createElement("button");b.className="pri";b.textContent=F.status==="devolvida"?"Reenviar à UIEO":"Enviar à UIEO";
+      b.onclick=async()=>{await descarregar();const p=pendenciasA(f());const av2=$("#avisosA");$(".aviso.envio",av2)?.remove();
+        if(p.length){const box=document.createElement("div");box.className="aviso err envio";box.innerHTML="<b>Ainda faltam itens obrigatórios:</b>";const ul=document.createElement("ul");p.slice(0,12).forEach(([sec,t])=>{const li=document.createElement("li");const a=document.createElement("a");a.href="#er-"+er;a.textContent=t;a.onclick=ev=>{ev.preventDefault();$("#"+sec).scrollIntoView({behavior:"smooth"})};li.append(a);ul.append(li)});if(p.length>12){const li=document.createElement("li");li.textContent=`e mais ${p.length-12}`;ul.append(li)}box.append(ul);av2.prepend(box);box.scrollIntoView({behavior:"smooth",block:"center"});return}
+        const v=(f().envio?.versao||0)+1;const conf={raiox:{status:"conferir",pend:""},geral:{status:"conferir",pend:""},blocos:{}};EIXOS_ER.forEach(e=>conf.blocos[e]={status:"conferir",pend:""});
+        b.disabled=true;await gravar(k,{status:"enviada",envio:{em:new Date().toISOString(),por:uid,versao:v},conf}).catch(e=>{b.disabled=false;erroSalvo=e;mostrarSalvo()})};
+      ac.append(b)}
+    else if(souER&&F.status==="enviada"){ac.innerHTML=`<span class="muted">Ficha enviada. A edição volta a abrir se a UIEO ou uma guardiã devolver.</span>`}
+    $$("[data-k][data-p]").forEach(el=>{if(!el.readOnly)el.disabled=!(souER&&erPode(F))});
+    sincronizar();mostrarSalvo();
+  };
+  redesenhar=desenhar;await desenhar();
+}
+let redesenhar=null;
+
+/* ============================== FICHA B · unidade guardiã ============================== */
+function gPode(f){return !f||!f.status||f.status==="rascunho"||f.status==="devolvida"}
+async function fichaB(e){
+  const E=EIXOS[e],k="B/"+e;B[e]??={};const f=()=>B[e]||{};
+  const souG=perfil?.tipo==="g"&&perfil.id===e, souU=perfil?.tipo==="uieo";
+  const consRows=E.inds.map(([n,d],i)=>`<tr><td class="ind"><b>${esc(n)}</b><small>${esc(d)}</small></td>
+    <td>${sel(k,`cons.i${i}.regra`,["Soma dos escritórios","Valor estadual do painel"],{lab:"Regra de "+n})}</td>
+    <td>${inp(k,`cons.i${i}.meta`,{lab:"Meta 2026 de "+n})}</td><td class="calc" data-soma="${i}">—</td>
+    <td>${inp(k,`cons.i${i}.painel`,{lab:"Painel estadual de "+n})}</td><td class="calc" data-dif="${i}">—</td>
+    <td>${inp(k,`cons.i${i}.just`,{lab:"Justificativa de "+n})}</td><td class="calc" data-exec="${i}">—</td>
+    <td>${inp(k,`cons.i${i}.v25`,{lab:n+" 2025"})}</td><td>${inp(k,`cons.i${i}.v24`,{lab:n+" 2024"})}</td><td class="calc" data-ext="${i}" style="white-space:normal;min-width:150px">—</td></tr>`).join("");
+  const progs=E.progs.map((p,i)=>`<div class="dest"><h3>${esc(p)}</h3><div class="grade" style="margin-top:10px">
+    ${fld("O que foi feito",txa(k,`progs.p${i}.feito`,{ph:"Ações realizadas no ano"}),{larga:true})}
+    ${fld("Alcance (municípios · empresas · pessoas)",inp(k,`progs.p${i}.alcance`))}
+    ${fld("Resultados",inp(k,`progs.p${i}.resultados`,{ph:"Principais números e benefícios"}))}
+    ${fld("Recursos e escritórios envolvidos",inp(k,`progs.p${i}.recursos`))}
+    ${fld("Evidência",inp(k,`progs.p${i}.evidencia`,{ph:"Painel, relatório ou documento"}))}
+  </div></div>`).join("");
+  $("#app").innerHTML=`
+  <div class="cab-ficha"><div><p class="eb"><a href="#estadual">Visão estadual</a> › Formulário B · Ficha da Unidade Guardiã</p><h1>${esc(E.nome)}</h1>
+    <div class="estado" id="estadoB"></div></div>
+    <div class="sumario"><a href="#g-${e}" data-ir="q1">1 Identificação</a>${E.soGuardia?"":`<a href="#g-${e}" data-ir="q2">2 Recebimento</a>`}<a href="#g-${e}" data-ir="q3">3 Consolidação</a><a href="#g-${e}" data-ir="q4">4 Programas</a><a href="#g-${e}" data-ir="q5">5 Análise</a><a href="#g-${e}" data-ir="q6">6 Conferência</a></div></div>
+  <div id="avisosB"></div>
+  <section class="parte" id="q1"><header><span class="n"><span>1</span></span><h2>Identificação</h2></header><div class="corpo grade">
+    <label class="f pre"><span>Unidade guardiã</span><input readonly value="${esc(E.guardia)}"></label>
+    <label class="f pre"><span>Eixo</span><input readonly value="${esc(E.nome)}"></label>
+    ${fld("Responsável (nome e cargo)",inp(k,"ident.responsavel"),{obr:true})}
+    ${fld("Data de consolidação",inp(k,"ident.consolidacao",{type:"date"}),{obr:true})}
+  </div></section>
+  ${E.soGuardia?"":`<section class="parte" id="q2"><header><span class="n"><span>2</span></span><h2>Controle de recebimento dos blocos dos escritórios</h2></header><div class="corpo">
+    <p class="muted" style="margin:0 0 10px">Abra a ficha de cada escritório para conferir o bloco deste eixo. Só entram na soma os blocos de fichas enviadas.</p>
+    <div class="tabw"><table class="painel"><thead><tr><th>Escritório</th><th>Ficha</th><th>Bloco do eixo</th><th>Enviada em</th><th></th></tr></thead><tbody id="recB"></tbody></table></div></div></section>`}
+  <section class="parte" id="q3"><header><span class="n"><span>3</span></span><h2>Consolidação dos indicadores do eixo</h2><span class="d">uma linha por indicador</span></header><div class="corpo">
+    <p class="muted" style="margin:0 0 10px">A soma dos escritórios, a diferença, o % de execução e os extremos são calculados a partir das fichas enviadas. Contagens somam as regionais; percentuais, índices e o que não tem atribuição territorial usam o valor estadual do painel. Diferença sem justificativa impede o envio.</p>
+    <div class="tabw"><table><thead><tr><th>Indicador</th><th>Regra</th><th>Meta 2026</th><th>Soma dos escritórios</th><th>Painel estadual</th><th>Diferença</th><th>Justificativa</th><th>% exec.</th><th>2025</th><th>2024</th><th>Maior e menor escritório</th></tr></thead><tbody>${consRows}</tbody></table></div></div></section>
+  <section class="parte" id="q4"><header><span class="n"><span>4</span></span><h2>Programas e iniciativas 2026</h2><span class="d">um registro por programa</span></header><div class="corpo">${progs}</div></section>
+  <section class="parte" id="q5"><header><span class="n"><span>5</span></span><h2>Análise e destaques do eixo</h2></header><div class="corpo">
+    <p style="margin:0 0 12px"><b>Pergunta-guia:</b> ${esc(E.pergunta)}</p><div class="grade">
+    ${ANALISE.map(([key,rot,ph])=>fld(rot,txa(k,`analise.${key}`,{ph,g:true}),{larga:true,obr:key==="resposta"})).join("")}
+    ${fld("Execução financeira · previsto (R$)",inp(k,"analise.fin_prev"))}${fld("Execução financeira · executado (R$)",inp(k,"analise.fin_exec"))}
+    <label class="f"><span>% executado</span><input readonly id="finpct"></label>
+    </div></div></section>
+  <section class="parte" id="q6"><header><span class="n"><span>6</span></span><h2>Conferência pela UIEO</h2></header><div class="corpo" id="confB"></div></section>
+  <div class="barra-envio"><span class="salvo" id="salvo"></span><span style="flex:1"></span><span id="acaoB"></span></div>`;
+  $$("[data-ir]").forEach(a=>a.onclick=ev=>{ev.preventDefault();$("#"+a.dataset.ir).scrollIntoView({behavior:"smooth"})});
+  ligarCampos(()=>!(souG&&gPode(f())));
+  calcular=()=>{
+    const enviados=ERS.filter(([i])=>["enviada","aprovada"].includes(A[i]?.status));
+    E.inds.forEach((_,i)=>{
+      const c=getp(f(),"cons.i"+i)||{};let soma=0,n=0;const vals=[];
+      if(!E.soGuardia)enviados.forEach(([er,nome])=>{const r=A[er]?.eixos?.[e]?.["i"+i];if(!r||r.na)return;const v=num(r.v26);if(isFinite(v)){soma+=v;n++;vals.push([v,nome])}});
+      const s=$(`[data-soma="${i}"]`),d=$(`[data-dif="${i}"]`),x=$(`[data-exec="${i}"]`),ex=$(`[data-ext="${i}"]`);
+      if(s)s.textContent=E.soGuardia?"não se aplica":(n?fmt(soma,soma%1?1:0)+` (${n})`:"—");
+      const painelV=num(c.painel),meta=num(c.meta);
+      if(d)d.textContent=!E.soGuardia&&n&&isFinite(painelV)?fmt(soma-painelV,(soma-painelV)%1?1:0):"—";
+      const real=c.regra==="Soma dos escritórios"&&n?soma:painelV;
+      if(x)x.textContent=isFinite(real)&&isFinite(meta)&&meta?fmt(real/meta*100,1)+"%":"—";
+      if(ex){vals.sort((a,b)=>b[0]-a[0]);ex.textContent=vals.length>1?`${vals[0][1]} ${fmt(vals[0][0])} · ${vals.at(-1)[1]} ${fmt(vals.at(-1)[0])}`:"—"}
+    });
+    const fp=$("#finpct");if(fp){const a=num(getp(f(),"analise.fin_prev")),b=num(getp(f(),"analise.fin_exec"));fp.value=isFinite(a)&&isFinite(b)&&a?fmt(b/a*100,1)+"%":""}
+  };
+  const pendB=()=>{const F=f(),p=[];if(!F.ident?.responsavel)p.push(["q1","Responsável"]);if(!F.ident?.consolidacao)p.push(["q1","Data de consolidação"]);
+    if(!String(F.analise?.resposta||"").trim())p.push(["q5","Resposta à pergunta-guia"]);
+    E.inds.forEach(([n],i)=>{const c=F.cons?.["i"+i]||{};if(!c.regra)p.push(["q3",n+": regra de consolidação"]);
+      const dif=$(`[data-dif="${i}"]`)?.textContent;if(dif&&dif!=="—"&&num(dif)!==0&&!String(c.just||"").trim())p.push(["q3",n+": justificativa da diferença"])});
+    E.progs.forEach((pg,i)=>{if(!String(F.progs?.["p"+i]?.feito||"").trim())p.push(["q4",pg+": o que foi feito"])});return p};
+  const desenhar=async()=>{
+    const F=f();const st=F.status||(F.atualizadoEm?"rascunho":"vazia");
+    const ps=await nomes([F.envio?.por,F.atualizadoPor,F.conf?.por]);
+    const est=$("#estadoB");est.innerHTML=chip(st);const s1=document.createElement("span");s1.className="muted";
+    s1.textContent=`${E.sigla} · `+(F.envio?.em?`Enviada em ${dataBR(F.envio.em)} por ${pessoa(ps,F.envio.por)} · versão ${F.envio.versao||1}`:(F.atualizadoEm?`Última alteração em ${dataBR(F.atualizadoEm)}`:"Ainda sem preenchimento"));est.append(s1);
+    const av=$("#avisosB");av.innerHTML="";
+    if(!perfil)av.innerHTML=`<div class="aviso">Escolha um perfil na <a href="#inicio">página inicial</a> para editar ou conferir esta ficha.</div>`;
+    else if(!souG&&!souU)av.innerHTML=`<div class="aviso">Você está vendo a ficha de outra unidade. Para editar, entre com o perfil desta unidade guardiã.</div>`;
+    if(F.status==="devolvida"&&F.conf?.pend){const b=document.createElement("div");b.className="aviso err";b.innerHTML="<b>Ficha devolvida pela UIEO.</b> ";b.append(F.conf.pend);av.append(b)}
+    if(F.status==="aprovada")av.insertAdjacentHTML("beforeend",`<div class="aviso ok"><b>Ficha aprovada pela UIEO.</b></div>`);
+    const rec=$("#recB");if(rec){rec.innerHTML="";ERS.forEach(([er,nome])=>{const a=A[er]||{};const bl=a.conf?.blocos?.[e];
+      const tr=document.createElement("tr");tr.innerHTML=`<td><b></b></td><td>${chip(a.status||(a.atualizadoEm?"rascunho":"vazia"))}</td><td>${bl?.status?chip(bl.status):'<span class="muted">—</span>'}</td><td class="muted"></td><td><a href="#er-${er}">${souG&&a.status==="enviada"&&bl?.status==="conferir"?"Conferir o bloco":"Abrir a ficha"}</a></td>`;
+      $("b",tr).textContent=nome;tr.children[3].textContent=a.envio?.em?dataBR(a.envio.em):"";rec.append(tr)})}
+    const cf=$("#confB");cf.innerHTML="";const c=F.conf||{};const s=c.status||(F.status==="enviada"?"conferir":(F.status==="aprovada"?"aprovado":"vazia"));
+    const row=document.createElement("div");row.className="conf-row";row.innerHTML=`<div><h3>Ficha completa</h3><span class="muted">Confere: UIEO</span></div><div><div class="estado">${chip(s)}<span class="muted quem"></span></div><p class="pd" style="margin:6px 0 0"></p></div>`;
+    if(c.por)$(".quem",row).textContent=`${pessoa(ps,c.por)} · ${dataBR(c.em)}`;if(c.pend)$(".pd",row).textContent="Pendências: "+c.pend;
+    if(souU&&F.status==="enviada"){const area=document.createElement("div");area.className="conf-acoes";const ta=document.createElement("textarea");ta.placeholder="Pendências (obrigatório para devolver)";ta.setAttribute("aria-label","Pendências");ta.style.minHeight="60px";
+      const bOk=document.createElement("button");bOk.className="ok";bOk.textContent="Aprovar";const bDev=document.createElement("button");bDev.className="err";bDev.textContent="Devolver à guardiã";
+      bOk.onclick=()=>gravar(k,{status:"aprovada",conf:{status:"aprovado",por:uid,em:new Date().toISOString(),pend:""}}).catch(()=>{});
+      bDev.onclick=()=>{if(!ta.value.trim()){ta.focus();return}gravar(k,{status:"devolvida",conf:{status:"devolvido",por:uid,em:new Date().toISOString(),pend:ta.value.trim()}}).catch(()=>{})};
+      area.append(ta,bOk,bDev);$("div:last-child",row).append(area)}
+    cf.append(row);
+    const ac=$("#acaoB");ac.innerHTML="";
+    if(souG&&gPode(F)){const b=document.createElement("button");b.className="pri";b.textContent=F.status==="devolvida"?"Reenviar à UIEO":"Enviar à UIEO";
+      b.onclick=async()=>{await descarregar();calcular();const p=pendB();$(".aviso.envio",av)?.remove();
+        if(p.length){const box=document.createElement("div");box.className="aviso err envio";box.innerHTML="<b>Ainda faltam itens obrigatórios:</b>";const ul=document.createElement("ul");p.slice(0,12).forEach(([sec,t])=>{const li=document.createElement("li");const a=document.createElement("a");a.href="#g-"+e;a.textContent=t;a.onclick=ev=>{ev.preventDefault();$("#"+sec).scrollIntoView({behavior:"smooth"})};li.append(a);ul.append(li)});if(p.length>12){const li=document.createElement("li");li.textContent=`e mais ${p.length-12}`;ul.append(li)}box.append(ul);av.prepend(box);box.scrollIntoView({behavior:"smooth",block:"center"});return}
+        b.disabled=true;await gravar(k,{status:"enviada",envio:{em:new Date().toISOString(),por:uid,versao:(F.envio?.versao||0)+1},conf:{status:"conferir",pend:""}}).catch(er=>{b.disabled=false;erroSalvo=er;mostrarSalvo()})};ac.append(b)}
+    else if(souG&&F.status==="enviada")ac.innerHTML=`<span class="muted">Ficha enviada. A edição volta a abrir se a UIEO devolver.</span>`;
+    $$("[data-k][data-p]").forEach(el=>{if(!el.readOnly)el.disabled=!(souG&&gPode(F))});
+    sincronizar();mostrarSalvo();
+  };
+  redesenhar=desenhar;await desenhar();
+}
+
+/* ============================== FICHA C · UAF e demais áreas estaduais ============================== */
+const CAPS=["00 Abertura","01 Visão geral e ambiente externo","02 Estratégia","03 Governança, integridade e transparência","04 Riscos, oportunidades e perspectivas","05 Desempenho por eixo","06 Informações orçamentárias, financeiras e contábeis","07 Auditoria e recomendações","Anexos"];
+const NOMES_EIXOS=Object.values(EIXOS).map(x=>x.nome);
+const T=(p,rot,o={})=>({t:"texto",p,rot,...o}), Cp=(p,rot,o={})=>({t:"campo",p,rot,...o}), S=(p,rot,ops,o={})=>({t:"sel",p,rot,ops,...o}), K=(p,rot)=>({t:"check",p,rot}), N=txt=>({t:"nota",txt}), G=(tit,itens)=>({t:"grupo",tit,itens});
+const TAB=(p,cols,o={})=>({t:"tab",p,cols,...o});
+const ORC=[["orc","Orçado 2026"],["real","Realizado 2026"],["pct","% realizado",["pct","orc","real"]],["r25","Realizado 2025"]];
+const RISCOS=TAB("riscos",[["nome","Risco"],["prob","Probabilidade e impacto"],["resp","Resposta adotada"],["quem","Responsável"]],{vazias:3});
+const UAF_S=[
+ {id:"q1",tit:"Identificação",itens:[Cp("ident.responsavel","Responsável pelo conteúdo",{obr:1}),Cp("ident.contato","Contato para dúvidas"),Cp("ident.extracao","Data de extração dos dados",{type:"date",obr:1}),Cp("ident.contabil","Área contábil responsável"),Cp("ident.licitacoes","Área de licitações responsável"),T("ident.unidade2026","A unidade em 2026",{ph:"Mudanças de equipe, estrutura ou prioridades no ano"})]},
+ {id:"q2",tit:"Visão geral da gestão orçamentária e financeira",d:"art. 5º, I, h",itens:[T("visao.sintese","O ano em síntese",{obr:1,g:1,ph:"Arrecadação e execução de 2026 frente ao orçamento aprovado e a 2025; fatos que afetaram as contas; situação financeira ao fim do ano, em linguagem simples"}),T("visao.mensagens","Mensagens-chave",{ph:"Três a cinco frases, cada uma com um número"})]},
+ {id:"q3",tit:"Arrecadação por fonte",d:"R$",itens:[N("Ajuste as linhas às rubricas oficiais do orçamento e use os mesmos nomes das demonstrações contábeis."),TAB("arrec",[...ORC,["r24","Realizado 2024"]],{linhas:["Contribuição Social Ordinária (CSO)","Contribuição Social do Sebrae Nacional (CSN)","Receitas próprias (produtos e serviços)","Convênios, subvenções e parcerias","Receitas financeiras","Outras receitas","Total"]}),T("arrec_com","Comentário sobre a arrecadação")]},
+ {id:"q4",tit:"Execução orçamentária",d:"art. 5º, I, h",itens:[TAB("natureza",[["orc","Orçado 2026"],["real","Executado 2026"],["pct","% executado",["pct","orc","real"]],["r25","Executado 2025"]],{linhas:["Pessoal, encargos e benefícios","Serviços profissionais e contratados","Transferências e convênios","Custeio administrativo","Investimentos","Outras despesas","Total"],tit:"Despesas por natureza (R$)"}),T("natureza_com","Comentário sobre as despesas por natureza"),
+   TAB("poreixo",[["orc","Orçado 2026"],["real","Executado 2026"],["pct","% executado",["pct","orc","real"]],["r25","Executado 2025"]],{linhas:[...NOMES_EIXOS,"Gestão e suporte (não atribuído a eixo)","Total"],tit:"Execução por eixo estratégico (R$)"}),T("poreixo_com","Comentário sobre a execução por eixo"),
+   TAB("limites",[["nome","Limite"],["ref","Referência normativa"],["lim","Limite (%)"],["apur","Apurado 2026 (%)"],["sit","Situação"]],{vazias:3,tit:"Limites orçamentários"}),T("limites_com","Comentário sobre os limites")]},
+ {id:"q5",tit:"Custos e economicidade por eixo",d:"art. 1º, § 1º",itens:[N("Este quadro abastece a medida de economicidade de cada eixo; as unidades guardiãs usam esses valores."),TAB("custos",[["custo","Custo total 2026 (R$)"],["cli","Clientes únicos do eixo"],["cpc","Custo por cliente (R$)",["div","custo","cli"]],["cpc25","Custo por cliente 2025 (R$)"]],{linhas:NOMES_EIXOS}),T("custos_criterio","Critério de apropriação dos custos indiretos",{obr:1}),T("custos_leitura","O que os números mostram")]},
+ {id:"q6",tit:"Repasses a confederações e federações",d:"art. 5º, I, f",itens:[TAB("repasses",[["nome","Beneficiário"],["fin","Finalidade"],["inst","Instrumento"],["v26","Valor 2026 (R$)"],["v25","Valor 2025 (R$)"]],{vazias:3}),K("repasses_nao","Declaramos que não houve repasse a confederações, federações ou entidades congêneres em 2026."),T("repasses_com","Comentário sobre os repasses")]},
+ {id:"q7",tit:"Rateio de áreas compartilhadas",d:"art. 5º, I, g",itens:[T("rateio","Áreas compartilhadas, critério de divisão e valores"),K("rateio_nao","Declaramos que o Sebrae/CE não compartilha áreas ou custos com outras entidades.")]},
+ {id:"q8",tit:"Licitações e contratos",d:"art. 5º, I, i",itens:[TAB("licit",[["abertos","Processos abertos"],["concl","Concluídos"],["valor","Valor contratado (R$)"],["p25","Processos em 2025"]],{linhas:["Concorrência","Pregão","Concurso","Leilão","Contratação direta (dispensa)","Contratação direta (inexigibilidade)","Credenciamento","Total"],tit:"Licitações por modalidade em 2026"}),T("licit_com","Comentário sobre as licitações",{ph:"Economias obtidas, prazos médios, impugnações e recursos relevantes"}),
+   TAB("contratos",[["nome","Contratado"],["obj","Objeto"],["mod","Modalidade"],["vig","Vigência"],["val","Valor (R$)"]],{vazias:6,tit:"Principais contratos vigentes em 2026"}),Cp("licit_link","Link público de editais, resultados e contratos"),Cp("contratos_criterio","Critério usado para escolher os principais contratos"),T("contratos_com","Comentário sobre os contratos")]},
+ {id:"q9",tit:"Gestão patrimonial, infraestrutura e sustentabilidade",itens:[T("patrimonio","Patrimônio e infraestrutura",{ph:"Imóveis, obras e reformas nas sedes, com valores, prazos e situação ao fim do ano"}),TAB("sust",[["v26","2026"],["v25","2025"],["var","Variação",["var","v25","v26"]],["fonte","Fonte"]],{linhas:["Energia elétrica (kWh)","Água (m³)","Papel (resmas)","Energia gerada por fonte própria (kWh)"]}),T("sust_com","Gestão responsável de recursos")]},
+ {id:"q10",tit:"Demonstrações contábeis, notas e auditoria independente",d:"art. 5º, III e IV",itens:[N("Esta parte pode ser preenchida depois das demais, quando as contas estiverem aprovadas."),Cp("dem_aprov","Demonstrações de 2026: data de aprovação e instância"),Cp("dem_notas","Notas explicativas: arquivo ou link público"),Cp("aud_empresa","Auditoria independente: empresa contratada"),Cp("aud_parecer","Parecer: data e tipo de opinião"),Cp("aud_link","Parecer: arquivo ou link público"),T("aud_ressalvas","Ressalvas, ênfases e providências adotadas"),T("dem_leitura","Leitura das demonstrações para o público")]},
+ {id:"q11",tit:"Riscos e perspectivas financeiras",d:"art. 5º, § 2º e V",itens:[RISCOS,T("riscos_com","Riscos que se concretizaram e incidentes do ano"),T("orc2027","Orçamento de 2027 e perspectivas")]},
+ {id:"q12",tit:"Arquivos em dados abertos",d:"arts. 7º e 8º",itens:[N("Envie à UIEO as planilhas em CSV (UTF-8), uma por tema, com dicionário de dados. Marque as que já foram enviadas."),K("da_exec","Execução orçamentária: receitas e despesas, orçado e executado, 2024 a 2026"),K("da_prog","Programas e projetos: unidade responsável, orçado, executado e acumulado"),K("da_rep","Repasses e rateio, ou registro de inexistência"),K("da_lic","Licitações e contratos: modalidade, objeto, situação, contratado, vigência e valor"),T("da_obs","Observações sobre os arquivos")]},
+ {id:"q13",tit:"Outras informações e sugestões",itens:[T("outras","Outras informações relevantes"),T("sugestoes","Sugestões de fotos, gráficos e casos para o relatório")]}];
+const TRANSP=[["Estrutura organizacional, competências e legislação aplicável","5º, I, d"],["Relação de dirigentes e equipe; estrutura remuneratória","5º, I, j"],["Programa de integridade: ações e resultados","5º, I, c"],["LGPD e segurança da informação: ações e incidentes","1º, § 3º"],["Ouvidoria: manifestações, tipos e prazo médio de resposta","5º, I, k"],["Rol de responsáveis: nome, CPF mascarado, cargo, período e ato de nomeação","5º, II"],["Parecer da auditoria interna","5º, IV"],["Recomendações dos órgãos de controle e plano de ação","cap. 07"],["Instâncias de governança: conselhos, comitês e reuniões","1º, § 3º"]];
+const GEN_S=[
+ {id:"q1",tit:"Identificação",itens:[Cp("ident.responsavel","Responsável pelo conteúdo",{obr:1}),Cp("ident.escreveu","Quem escreveu"),Cp("ident.contato","Contato para dúvidas"),Cp("ident.extracao","Data de extração dos dados",{type:"date"}),Cp("ident.eixos","Eixo(s) para os quais a área contribui"),S("ident.capitulo","Capítulo do relatório em que o conteúdo deve entrar",CAPS),T("ident.unidade2026","A unidade em 2026",{ph:"Mudanças de equipe, estrutura ou prioridades no ano"})]},
+ {id:"q2",tit:"Papel da área e contribuição para a estratégia",d:"art. 5º, I, a e d",itens:[T("papel.faz","O que a área faz e como contribuiu em 2026",{obr:1,g:1,ph:"Competências, público atendido e contribuição para os eixos, com números"}),T("papel.contexto","Contexto do ano"),T("papel.mensagens","Mensagens-chave",{ph:"Três a cinco frases, cada uma com um número"})]},
+ {id:"q3",tit:"Principais entregas de 2026",itens:[1,2,3,4].map(n=>G("Entrega "+n,[Cp(`entregas.e${n}.nome`,"Nome da entrega"),S(`entregas.e${n}.eixo`,"Eixo relacionado",NOMES_EIXOS),Cp(`entregas.e${n}.recursos`,"Recursos aplicados (R$)"),Cp(`entregas.e${n}.evidencia`,"Evidência (link ou anexo)"),T(`entregas.e${n}.feito`,"O que foi feito e como"),T(`entregas.e${n}.resultados`,"Resultados e benefícios"),T(`entregas.e${n}.dificuldades`,"Dificuldades e próximos passos")]))},
+ {id:"q4",tit:"Indicadores e metas",d:"art. 5º, I, a · art. 1º, § 2º",itens:[TAB("inds",[["nome","Indicador"],["meta","Meta 2026"],["real","Realizado"],["pct","% da meta",["pct","meta","real"]],["v25","2025"],["v24","2024"],["fonte","Fonte e data"]],{vazias:6}),T("inds_com","Comentário por indicador"),T("ficha_tec","Ficha técnica dos indicadores novos ou alterados",{ph:"Fórmula, unidade, polaridade, fonte e sistema, periodicidade e limitações"})]},
+ {id:"q5",tit:"Resultados e valor gerado",d:"art. 5º, I, b",itens:[T("result","O que mudou para o público da área",{g:1}),T("historias","Histórias e depoimentos",{ph:"Casos reais, com autorização quando houver nomes"})]},
+ {id:"q6",tit:"Metas não alcançadas ou superadas com folga",d:"art. 2º, § 2º",itens:[N("Justifique metas abaixo de 100% e acima de 150%. Se não houver, escreva “Não se aplica”."),TAB("metas",[["nome","Indicador"],["meta","Meta"],["real","Realizado"],["pct","%",["pct","meta","real"]]],{vazias:3}),T("metas_com","Causas, efeitos e correções")]},
+ {id:"q7",tit:"Aprendizados, riscos e perspectivas",d:"art. 5º, § 2º e V",itens:[T("aprend","Aprendizados e redirecionamentos"),RISCOS,T("riscos_com","Riscos que se concretizaram e incidentes do ano"),TAB("comp",[["nome","Compromisso para 2027"],["meta","Meta ou entrega verificável"],["prazo","Prazo"]],{vazias:3}),T("perspectivas","Perspectivas de curto, médio e longo prazo")]},
+ {id:"q8",tit:"Destaques (até três)",itens:[1,2,3].map(n=>G("Destaque "+n,[Cp(`dest.d${n}.titulo`,"Título"),Cp(`dest.d${n}.evidencia`,"Evidência (link ou anexo)"),S(`dest.d${n}.autorizacao`,"Autorização de uso de nomes e imagens",["Sim, autorização obtida","Não há pessoas ou empresas citadas","Pendente"]),T(`dest.d${n}.realizacao`,"Qual foi a realização?"),T(`dest.d${n}.porque`,"Por que merece destaque?"),T(`dest.d${n}.resultados`,"Quais foram os resultados?")]))},
+ {id:"q9",tit:"Informações de transparência da área",d:"IN-TCU nº 104/2026",itens:[N("Marque apenas os itens que são da sua área e informe o dado, o arquivo ou o link público."),...TRANSP.map(([t,a],i)=>G(t+" · "+a,[K(`transp.t${i}.minha`,"Este item é da minha área"),Cp(`transp.t${i}.info`,"Informação, arquivo ou link")])),T("transp_det","Detalhamento dos itens marcados")]},
+ {id:"q10",tit:"Outras informações e sugestões",itens:[T("outras","Outras informações relevantes"),T("sugestoes","Sugestões de fotos, gráficos e casos para o relatório")]}];
+const schemaC=id=>id==="uaf"?UAF_S:GEN_S;
+function areaC(id){if(id==="uaf")return{sigla:"UAF",nome:"Unidade de Administração e Finanças"};const a=C[id]?.area||{};return{sigla:a.sigla||id.toUpperCase(),nome:a.nome||""}}
+function itensPlanos(sch){const out=[];const walk=(its,sec,grp)=>its.forEach(it=>{if(it.t==="grupo")walk(it.itens,sec,it.tit);else out.push([sec,grp,it])});sch.forEach(s=>walk(s.itens,s,null));return out}
+function pendenciasC(id){const F=C[id]||{};return itensPlanos(schemaC(id)).filter(([, ,it])=>it.obr&&!String(getp(F,it.p)??"").trim()).map(([s,,it])=>[s.id,s.tit+": "+it.rot])}
+function calcCel(row,c){const [tipo,a,b]=c[2];const x=num(row?.[a]),y=num(row?.[b]);
+  if(tipo==="pct")return isFinite(x)&&isFinite(y)&&x?fmt(y/x*100,1)+"%":"—";if(tipo==="div")return isFinite(x)&&isFinite(y)&&y?fmt(x/y,2):"—";if(tipo==="var")return pct(y,x);return"—"}
+function htmlItem(k,it){
+  const sid=p=>esc((k+"_"+p).replace(/[^\w-]/g,"_"));
+  if(it.t==="texto")return fld(it.rot,txa(k,it.p,{ph:it.ph,g:it.g}),{larga:true,obr:it.obr});
+  if(it.t==="campo")return fld(it.rot,inp(k,it.p,{type:it.type,ph:it.ph}),{obr:it.obr});
+  if(it.t==="sel")return fld(it.rot,sel(k,it.p,it.ops),{obr:it.obr});
+  if(it.t==="check")return `<label class="chk larga"><input type="checkbox" id="${sid(it.p)}" data-k="${k}" data-p="${it.p}"><span>${esc(it.rot)}</span></label>`;
+  if(it.t==="nota")return `<p class="muted larga" style="margin:0">${esc(it.txt)}</p>`;
+  if(it.t==="grupo")return `<div class="dest larga"><h3>${esc(it.tit)}</h3><div class="grade" style="margin-top:10px">${it.itens.map(x=>htmlItem(k,x)).join("")}</div></div>`;
+  if(it.t==="tab"){const fixas=it.linhas||[];const n=fixas.length||it.vazias;
+    const head=(fixas.length?["Item"]:[]).concat(it.cols.map(c=>c[1]));
+    const rows=Array.from({length:n},(_,i)=>`<tr>${fixas.length?`<td class="ind"><b>${esc(fixas[i])}</b></td>`:""}${it.cols.map(c=>c[2]?`<td class="calc" data-calc="${esc(it.p)}|${i}|${c[0]}">—</td>`:`<td>${inp(k,`${it.p}.r${i}.${c[0]}`,{lab:(fixas[i]||("Linha "+(i+1)))+" · "+c[1]})}</td>`).join("")}</tr>`).join("");
+    return `<div class="larga">${it.tit?`<h3 style="margin:4px 0 8px">${esc(it.tit)}</h3>`:""}<div class="tabw"><table><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></div>`}
+  return "";
+}
+async function fichaC(id){
+  const k="C/"+id;C[id]??={};const f=()=>C[id]||{};const sch=schemaC(id);const ar=areaC(id);
+  const souC=perfil?.tipo==="c"&&perfil.id===id, souU=perfil?.tipo==="uieo";
+  $("#app").innerHTML=`
+  <div class="cab-ficha"><div><p class="eb"><a href="#estadual">Visão estadual</a> › ${id==="uaf"?"Ficha da UAF · informações orçamentárias, financeiras e contábeis":"Ficha da área estadual"}</p><h1 id="tituloC"></h1>
+    <div class="estado" id="estadoC"></div></div>
+    <div class="sumario">${sch.map((s,i)=>`<a href="#c-${esc(id)}" data-ir="${s.id}">${i+1} ${esc(s.tit.split(" ").slice(0,2).join(" "))}</a>`).join("")}<a href="#c-${esc(id)}" data-ir="qconf">Conferência</a></div></div>
+  <div id="avisosC"></div>
+  ${sch.map((s,i)=>`<section class="parte" id="${s.id}"><header><span class="n"><span>${i+1}</span></span><h2>${esc(s.tit)}</h2>${s.d?`<span class="d">${esc(s.d)}</span>`:""}</header><div class="corpo grade">${s.itens.map(it=>htmlItem(k,it)).join("")}</div></section>`).join("")}
+  <section class="parte" id="qconf"><header><span class="n"><span>${sch.length+1}</span></span><h2>Conferência pela UIEO</h2></header><div class="corpo" id="confC"></div></section>
+  <div class="barra-envio"><span class="salvo" id="salvo"></span><span style="flex:1"></span><span id="acaoC"></span></div>`;
+  $("#tituloC").textContent=ar.sigla+(ar.nome?" · "+ar.nome:"");
+  $$("[data-ir]").forEach(a=>a.onclick=ev=>{ev.preventDefault();$("#"+a.dataset.ir).scrollIntoView({behavior:"smooth"})});
+  ligarCampos(()=>!(souC&&gPode(f())));
+  calcular=()=>{$$("[data-calc]").forEach(td=>{const [p,i,c]=td.dataset.calc.split("|");const it=itensPlanos(sch).map(x=>x[2]).find(x=>x.t==="tab"&&x.p===p);const col=it.cols.find(x=>x[0]===c);td.textContent=calcCel(getp(f(),`${p}.r${i}`),col)})};
+  const desenhar=async()=>{
+    const F=f();const st=F.status||(F.atualizadoEm?"rascunho":"vazia");const ps=await nomes([F.envio?.por,F.conf?.por]);
+    const est=$("#estadoC");est.innerHTML=chip(st);const s1=document.createElement("span");s1.className="muted";
+    s1.textContent=F.envio?.em?`Enviada em ${dataBR(F.envio.em)} por ${pessoa(ps,F.envio.por)} · versão ${F.envio.versao||1}`:(F.atualizadoEm?`Última alteração em ${dataBR(F.atualizadoEm)}`:"Ainda sem preenchimento");est.append(s1);
+    const av=$("#avisosC");av.innerHTML="";
+    if(!perfil)av.innerHTML=`<div class="aviso">Escolha a área na <a href="#estadual">visão estadual</a> para editar esta ficha.</div>`;
+    else if(!souC&&!souU)av.innerHTML=`<div class="aviso">Você está vendo a ficha de outra área. Para editar, abra esta ficha pela visão estadual.</div>`;
+    if(F.status==="devolvida"&&F.conf?.pend){const b=document.createElement("div");b.className="aviso err";b.innerHTML="<b>Ficha devolvida pela UIEO.</b> ";b.append(F.conf.pend);av.append(b)}
+    if(F.status==="aprovada")av.insertAdjacentHTML("beforeend",`<div class="aviso ok"><b>Ficha aprovada pela UIEO.</b></div>`);
+    const cf=$("#confC");cf.innerHTML="";const c=F.conf||{};const s=c.status||(F.status==="enviada"?"conferir":(F.status==="aprovada"?"aprovado":"vazia"));
+    const row=document.createElement("div");row.className="conf-row";row.innerHTML=`<div><h3>Ficha completa</h3><span class="muted">Confere: UIEO</span></div><div><div class="estado">${chip(s)}<span class="muted quem"></span></div><p class="pd" style="margin:6px 0 0"></p></div>`;
+    if(c.por)$(".quem",row).textContent=`${pessoa(ps,c.por)} · ${dataBR(c.em)}`;if(c.pend)$(".pd",row).textContent="Pendências: "+c.pend;
+    if(souU&&F.status==="enviada"){const area=document.createElement("div");area.className="conf-acoes";const ta=document.createElement("textarea");ta.placeholder="Pendências (obrigatório para devolver)";ta.setAttribute("aria-label","Pendências");ta.style.minHeight="60px";
+      const bOk=document.createElement("button");bOk.className="ok";bOk.textContent="Aprovar";const bDev=document.createElement("button");bDev.className="err";bDev.textContent="Devolver à área";
+      bOk.onclick=()=>gravar(k,{status:"aprovada",conf:{status:"aprovado",por:uid,em:new Date().toISOString(),pend:""}}).catch(()=>{});
+      bDev.onclick=()=>{if(!ta.value.trim()){ta.focus();return}gravar(k,{status:"devolvida",conf:{status:"devolvido",por:uid,em:new Date().toISOString(),pend:ta.value.trim()}}).catch(()=>{})};
+      area.append(ta,bOk,bDev);$("div:last-child",row).append(area)}
+    cf.append(row);
+    const ac=$("#acaoC");ac.innerHTML="";
+    if(souC&&gPode(F)){const b=document.createElement("button");b.className="pri";b.textContent=F.status==="devolvida"?"Reenviar à UIEO":"Enviar à UIEO";
+      b.onclick=async()=>{await descarregar();const p=pendenciasC(id);$(".aviso.envio",av)?.remove();
+        if(p.length){const box=document.createElement("div");box.className="aviso err envio";box.innerHTML="<b>Ainda faltam itens obrigatórios:</b>";const ul=document.createElement("ul");p.forEach(([sec,t])=>{const li=document.createElement("li");const a=document.createElement("a");a.href="#c-"+id;a.textContent=t;a.onclick=ev=>{ev.preventDefault();$("#"+sec).scrollIntoView({behavior:"smooth"})};li.append(a);ul.append(li)});box.append(ul);av.prepend(box);box.scrollIntoView({behavior:"smooth",block:"center"});return}
+        b.disabled=true;await gravar(k,{status:"enviada",envio:{em:new Date().toISOString(),por:uid,versao:(F.envio?.versao||0)+1},conf:{status:"conferir",pend:""}}).catch(er=>{b.disabled=false;erroSalvo=er;mostrarSalvo()})};ac.append(b)}
+    else if(souC&&F.status==="enviada")ac.innerHTML=`<span class="muted">Ficha enviada. A edição volta a abrir se a UIEO devolver.</span>`;
+    $$("[data-k][data-p]").forEach(el=>{if(!el.readOnly)el.disabled=!(souC&&gPode(F))});
+    sincronizar();mostrarSalvo();
+  };
+  redesenhar=desenhar;await desenhar();
+}
+const slug=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
+
+/* ============================== painel da UIEO ============================== */
+function painel(){
+  redesenhar=null;calcular=()=>{};
+  const linhasA=ERS.map(([er,nome])=>{const a=A[er]||{};const st=a.status||(a.atualizadoEm?"rascunho":"vazia");
+    const c=a.conf||{};const cel=s=>s?chip(s):'<span class="muted">—</span>';
+    return `<tr><td><a href="#er-${er}">${esc(nome)}</a></td><td>${chip(st)}</td><td>${cel(c.raiox?.status)}</td>${EIXOS_ER.map(e=>`<td>${cel(c.blocos?.[e]?.status)}</td>`).join("")}<td class="muted">${esc(a.envio?.em?dataBR(a.envio.em):(a.atualizadoEm?dataBR(a.atualizadoEm):""))}</td></tr>`}).join("");
+  const linhasB=Object.entries(EIXOS).map(([e,E])=>{const b=B[e]||{};const st=b.status||(b.atualizadoEm?"rascunho":"vazia");
+    return `<tr><td><a href="#g-${e}">${esc(E.nome)}</a></td><td>${esc(E.sigla)}</td><td>${chip(st)}</td><td class="muted">${esc(b.envio?.em?dataBR(b.envio.em):(b.atualizadoEm?dataBR(b.atualizadoEm):""))}</td></tr>`}).join("");
+  const envA=ERS.filter(([i])=>["enviada","aprovada"].includes(A[i]?.status)).length,apA=ERS.filter(([i])=>A[i]?.status==="aprovada").length,devA=ERS.filter(([i])=>A[i]?.status==="devolvida").length;
+  const ks=Object.keys(EIXOS),envB=ks.filter(k=>["enviada","aprovada"].includes(B[k]?.status)).length,apB=ks.filter(k=>B[k]?.status==="aprovada").length;
+  $("#app").innerHTML=`<p class="eb"><a href="#estadual">Visão estadual</a> › UIEO · Acompanhamento</p><h1>Painel das fichas</h1>
+  <p class="lead">Andamento das 12 fichas de escritório e das 6 fichas de unidade guardiã. Clique no nome para abrir a ficha e conferir.</p>
+  ${perfil?.tipo!=="uieo"?`<div class="aviso">Para aprovar ou devolver fichas, entre com o perfil UIEO na <a href="#inicio">página inicial</a>.</div>`:""}
+  <div class="resumo"><div class="num"><b>${envA}/12</b><span>escritórios enviaram</span></div><div class="num"><b>${apA}/12</b><span>fichas de escritório aprovadas</span></div><div class="num"><b>${devA}</b><span>fichas devolvidas</span></div><div class="num"><b>${envB}/6</b><span>guardiãs enviaram</span></div><div class="num"><b>${apB}/6</b><span>fichas de guardiã aprovadas</span></div></div>
+  <section class="parte"><header><h2>Fichas dos escritórios regionais</h2></header><div class="corpo"><div class="tabw"><table class="painel"><thead><tr><th>Escritório</th><th>Ficha</th><th>Raio-X</th>${EIXOS_ER.map(e=>`<th>${esc(EIXOS[e].sigla)}</th>`).join("")}<th>Última atividade</th></tr></thead><tbody>${linhasA}</tbody></table></div></div></section>
+  <section class="parte"><header><h2>Fichas das unidades guardiãs</h2></header><div class="corpo"><div class="tabw"><table class="painel"><thead><tr><th>Eixo</th><th>Unidade</th><th>Ficha</th><th>Última atividade</th></tr></thead><tbody>${linhasB}</tbody></table></div></div></section>
+  <section class="parte"><header><h2>Fichas das outras áreas estaduais</h2></header><div class="corpo"><div class="tabw"><table class="painel"><thead><tr><th>Área</th><th>Ficha</th><th>Última atividade</th></tr></thead><tbody>${["uaf",...Object.keys(C).filter(i=>i!=="uaf"&&C[i]?.area).sort()].map(id=>{const c=C[id]||{};const ar=areaC(id);
+    return `<tr><td><a href="#c-${esc(id)}">${esc(ar.sigla+(ar.nome?" · "+ar.nome:""))}</a></td><td>${chip(stA(c))}</td><td class="muted">${esc(c.envio?.em?dataBR(c.envio.em):(c.atualizadoEm?dataBR(c.atualizadoEm):""))}</td></tr>`}).join("")}</tbody></table></div></div></section>
+  <section class="parte"><header><h2>Exportar dados</h2></header><div class="corpo"><p class="muted" style="margin:0 0 10px">Planilhas CSV com todos os campos preenchidos, para consolidar o relatório e publicar em dados abertos.</p>
+   <div class="conf-acoes"><button id="csvA">Baixar fichas dos escritórios (CSV)</button><button id="csvB">Baixar fichas das guardiãs (CSV)</button><button id="csvC">Baixar fichas da UAF e das outras áreas (CSV)</button></div><p class="muted" id="csvMsg"></p></div></section>`;
+  const msg=t=>{$("#csvMsg").textContent=t};
+  if(!downloads){["#csvA","#csvB","#csvC"].forEach(s=>$(s).disabled=true);msg("A exportação não está disponível neste acesso.")}
+  $("#csvC").onclick=()=>baixar("fichas-areas-estaduais-rg2026.csv",csvC(),msg);
+  $("#csvA").onclick=()=>baixar("fichas-escritorios-rg2026.csv",csvA(),msg);
+  $("#csvB").onclick=()=>baixar("fichas-guardias-rg2026.csv",csvB(),msg);
+}
+const q=v=>{const s=String(v??"");return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+const linha=a=>a.map(q).join(";");
+function csvA(){const L=[linha(["escritorio","status","parte","eixo","indicador","valor_2026","valor_2025","fonte","evidencia_observacao","nao_se_aplica"])];
+  ERS.forEach(([er,nome])=>{const a=A[er];if(!a)return;
+    RAIOX.forEach(([key,dim,ind])=>{const r=a.raiox?.[key]||{};L.push(linha([nome,a.status||"",'Raio-X',dim,ind,r.v26,r.v25,r.fonte,r.obs,""]))});
+    L.push(linha([nome,a.status||"","Raio-X","Distribuição territorial","Participação por município",a.raiox?.distrib,"","","",""]));
+    EIXOS_ER.forEach(e=>EIXOS[e].inds.forEach(([n],i)=>{const r=a.eixos?.[e]?.["i"+i]||{};L.push(linha([nome,a.status||"","Eixos",EIXOS[e].nome,n,r.v26,r.v25,r.fonte,r.evid,r.na?"sim":""]))}));
+    [1,2,3].forEach(d=>{const x=a.destaques?.["d"+d];if(x&&(x.realizacao||x.resultados))L.push(linha([nome,a.status||"","Destaque "+d,x.eixo,x.realizacao,x.resultados,"",x.evidencia,x.porque,x.autorizacao]))});
+  });return "﻿"+L.join("\r\n")}
+function csvB(){const L=[linha(["eixo","unidade","status","parte","item","campo","valor"])];
+  Object.entries(EIXOS).forEach(([e,E])=>{const b=B[e];if(!b)return;const add=(parte,item,campo,v)=>{if(v!=null&&String(v)!=="")L.push(linha([E.nome,E.sigla,b.status||"",parte,item,campo,v]))};
+    add("Identificação","","Responsável",b.ident?.responsavel);add("Identificação","","Data de consolidação",b.ident?.consolidacao);
+    E.inds.forEach(([n],i)=>{const c=b.cons?.["i"+i]||{};[["regra","Regra"],["meta","Meta 2026"],["painel","Painel estadual"],["just","Justificativa"],["v25","2025"],["v24","2024"]].forEach(([k2,r])=>add("Consolidação",n,r,c[k2]))});
+    E.progs.forEach((p,i)=>{const c=b.progs?.["p"+i]||{};[["feito","O que foi feito"],["alcance","Alcance"],["resultados","Resultados"],["recursos","Recursos e escritórios"],["evidencia","Evidência"]].forEach(([k2,r])=>add("Programas",p,r,c[k2]))});
+    ANALISE.forEach(([k2,r])=>add("Análise","",r,b.analise?.[k2]));add("Análise","","Previsto (R$)",b.analise?.fin_prev);add("Análise","","Executado (R$)",b.analise?.fin_exec);
+  });return "﻿"+L.join("\r\n")}
+function csvC(){const L=[linha(["area","status","parte","grupo","linha","campo","valor"])];
+  ["uaf",...Object.keys(C).filter(i=>i!=="uaf"&&C[i]?.area).sort()].forEach(id=>{const F=C[id];if(!F)return;const ar=areaC(id);
+    itensPlanos(schemaC(id)).forEach(([s,g,it])=>{
+      if(it.t==="tab"){const n=(it.linhas||[]).length||it.vazias;for(let i=0;i<n;i++){const r=getp(F,`${it.p}.r${i}`)||{};const nome=it.linhas?it.linhas[i]:r.nome;
+        it.cols.forEach(c=>{const v=c[2]?calcCel(r,c):r[c[0]];if(v!=null&&v!==""&&v!=="—"&&!(c[0]==="nome"&&!it.linhas))L.push(linha([ar.sigla,F.status||"",s.tit,it.tit||"",nome||"",c[1],v]))})}}
+      else if(it.t!=="nota"){const v=getp(F,it.p);if(v!=null&&v!==""&&v!==false)L.push(linha([ar.sigla,F.status||"",s.tit,g||"","",it.rot,v===true?"sim":v]))}
+    })});return "﻿"+L.join("\r\n")}
+async function baixar(nome,data,msg){try{await downloads.save({filename:nome,data});msg("Arquivo salvo.")}catch(e){msg(e?.code==="declined"?"Download cancelado.":"Não foi possível baixar agora. Tente de novo em instantes.")}}
+
+/* ============================== inicialização ============================== */
+let pendRender=false;
+function atualizar(){
+  if(pendRender)return;pendRender=true;
+  requestAnimationFrame(async()=>{pendRender=false;const r=rota();
+    const ficha=r.startsWith("er-")||r.startsWith("g-")||r.startsWith("c-");
+    if(r.startsWith("c-")&&!redesenhar&&C[r.slice(2)]){render();return}
+    if(redesenhar&&ficha){
+      // guarda o que a pessoa está escrevendo nas pendências de conferência
+      const guard={};let foco=null;$$(".conf-acoes textarea").forEach(t=>{guard[t.getAttribute("aria-label")]=t.value;if(t===document.activeElement)foco=t.getAttribute("aria-label")});
+      await redesenhar();
+      $$(".conf-acoes textarea").forEach(t=>{const l=t.getAttribute("aria-label");if(guard[l])t.value=guard[l];if(l===foco)t.focus()});
+    }else if(!ficha)render()});
+}
+// o que chega do banco substitui o estado local, mas as alterações ainda não gravadas continuam valendo
+function receber(col,mapa,s){s.docs.forEach(d=>{const o=structuredClone(d.data());const p=pend[col+"/"+d.id];if(p)for(const c in p)setp(o,c,p[c]);mapa[d.id]=o});atualizar()}
+async function iniciar(){
+  render();
+  let c=window.claude;for(let i=0;!c?.use&&i<20;i++){await new Promise(r=>setTimeout(r,250));c=window.claude}
+  try{if(!c?.use){semBanco=true;render();return}
+    [db,user,downloads]=await Promise.all([c.use("db"),c.use("user"),c.use("downloads")]);
+    if(user)uid=await user.id();
+    if(!db){semBanco=true;render();return}
+    db.collection("fichasA").onSnapshot(s=>{carregadoA=true;receber("A",A,s)},()=>{semBanco=true;render()});
+    db.collection("fichasB").onSnapshot(s=>{carregadoB=true;receber("B",B,s)},()=>{});
+    db.collection("fichasC").onSnapshot(s=>{receber("C",C,s)},()=>{});
+  }catch(e){semBanco=true;render()}
+}
+iniciar();
+</script>
+
+</body></html>
