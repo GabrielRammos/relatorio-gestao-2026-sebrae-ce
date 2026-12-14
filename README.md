@@ -9,7 +9,7 @@ Central de materiais produzidos para o Relatório de Gestão 2026 do Sebrae Cear
 | Pasta | Etapa | Conteúdo |
 |---|---|---|
 | `01-diagnostico/` | Diagnóstico | Estudo comparativo dos Relatórios de Gestão 2018–2025 (55 p.) e compromissos de 2025 a retomar em 2026 (5 p.) |
-| `02-modelo/` | Modelo do relatório | Versão estadual do modelo nacional (12 p.), modelo editorial em PDF (44 p.) e em PowerPoint (35 slides) |
+| `02-modelo/` | Modelo do relatório | Versão estadual do modelo nacional (12 p.) e modelo editorial em PDF (44 p.) |
 | `03-processo/` | Processo e papéis | Fluxo de coleta, validação e aprovação (12 p.) e papéis, regras e insumos (10 p.) |
 | `04-coleta/` | Coleta de informações | Formulários A e B para impressão e 8 modelos de texto em Word |
 | `05-alinhamento-nacional/` | Alinhamento ao Nacional | Nota comparativa com os materiais nacionais de prestação de contas (4 p.) |
