@@ -12,7 +12,6 @@ Central de materiais produzidos para o Relatório de Gestão 2026 do Sebrae Cear
 | `02-modelo/` | Modelo do relatório | Versão estadual do modelo nacional (12 p.) e modelo editorial em PDF (44 p.) |
 | `03-processo/` | Processo e papéis | Fluxo de coleta, validação e aprovação (12 p.) e papéis, regras e insumos (10 p.) |
 | `04-coleta/` | Coleta de informações | Formulários A e B para impressão e 8 modelos de texto em Word |
-| `05-alinhamento-nacional/` | Alinhamento ao Nacional | Nota comparativa com os materiais nacionais de prestação de contas (4 p.) |
 | `06-comunicacao/` | Comunicação dos resultados | Cidade 3D "Por um Ceará mais empreendedor" (versão 1) |
 | `sistema-fichas/` | Coleta de informações | Código do Sistema de Fichas e guia para replicá-lo |
 | `assets/` | — | Logos do Sebrae (versões branca e azul) |
@@ -21,7 +20,7 @@ Central de materiais produzidos para o Relatório de Gestão 2026 do Sebrae Cear
 
 ## Sistema de Fichas
 
-O sistema abre direto no site: https://gabrielrammos.github.io/relatorio-gestao-2026-sebrae-ce/sistema-fichas/. Nessa versão de demonstração, as fichas ficam salvas apenas no navegador de quem preenche e não são compartilhadas. A coleta oficial, com banco de dados compartilhado e login, usa a versão publicada no Claude. O guia em [`sistema-fichas/README.md`](sistema-fichas/README.md) explica como replicá-lo.
+O sistema abre direto no site: https://gabrielrammos.github.io/relatorio-gestao-2026-sebrae-ce/sistema-fichas/. Nessa versão de demonstração, as fichas ficam salvas apenas no navegador de quem preenche e não são compartilhadas. A coleta oficial é feita no Copilot. O guia em [`sistema-fichas/README.md`](sistema-fichas/README.md) explica como replicá-lo.
 
 ## Base normativa
 
