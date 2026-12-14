@@ -67,6 +67,8 @@ Na versão 1, o perfil é escolhido ao abrir a ficha e fica guardado no navegado
 
 Banco do próprio artifact, em três coleções: `fichasA/<escritório>`, `fichasB/<eixo>` e `fichasC/<área>`. Cada documento guarda os campos preenchidos, `status`, `envio` (data, autor, versão), `conf` (conferências) e `atualizadoEm`/`atualizadoPor`. O salvamento é automático, cerca de 1 segundo após a digitação.
 
+**Fora do Claude (GitHub Pages):** sem o banco do artifact, o sistema entra em modo de demonstração e grava as mesmas coleções no `localStorage` do navegador (chaves `rg26local:fichasA`, `rg26local:fichasB` e `rg26local:fichasC`). Os dados ficam só naquele navegador e não chegam à UIEO.
+
 **Exportação (painel da UIEO):** três CSVs em UTF-8 com separador `;` — escritórios, guardiãs e áreas estaduais.
 
 ## 7. Identidade visual

@@ -277,7 +277,21 @@ const chip=(s)=>`<span class="chip c-${esc(s||"vazia")}">${esc(ST[s||"vazia"]||s
 /* ============================== estado ============================== */
 let db=null,user=null,downloads=null,uid=null;
 const A={},B={},C={};       // fichasA/<er>, fichasB/<eixo>, fichasC/<área estadual>
-let carregadoA=false,carregadoB=false,semBanco=false;
+let carregadoA=false,carregadoB=false,semBanco=false,modoLocal=false;
+/* Fora do Claude (por exemplo, no GitHub Pages) as fichas ficam salvas neste navegador */
+function bancoLocal(){
+  const CH="rg26local:",ouv={};
+  const ler=c=>{try{return JSON.parse(localStorage.getItem(CH+c)||"{}")}catch(e){return{}}};
+  const esc=(c,v)=>{localStorage.setItem(CH+c,JSON.stringify(v));(ouv[c]||[]).forEach(f=>f(snap(c)))};
+  const snap=c=>{const v=ler(c);return{docs:Object.keys(v).map(id=>({id,data:()=>v[id]}))}};
+  const fundir=(a,b)=>{for(const k in b){const x=b[k];if(x&&typeof x==="object"&&!Array.isArray(x)&&a[k]&&typeof a[k]==="object"&&!Array.isArray(a[k]))fundir(a[k],x);else a[k]=x}return a};
+  const doc=path=>{const [c,id]=path.split("/");return{
+    async get(){const v=ler(c);return{exists:id in v,data:()=>v[id]}},
+    async set(o){const v=ler(c);v[id]=structuredClone(o);esc(c,v)},
+    async update(o){const v=ler(c);v[id]=fundir(v[id]||{},structuredClone(o));esc(c,v)}}};
+  addEventListener("storage",e=>{if(e.key&&e.key.startsWith(CH)){const c=e.key.slice(CH.length);(ouv[c]||[]).forEach(f=>f(snap(c)))}});
+  return{doc,collection:c=>({onSnapshot(f){(ouv[c]??=[]).push(f);setTimeout(()=>f(snap(c)),0);return()=>{}}})};
+}
 let perfil=(()=>{try{return JSON.parse(localStorage.getItem("rg26perfil")||"null")}catch(e){return null}})();
 function salvarPerfil(p){perfil=p;try{localStorage.setItem("rg26perfil",JSON.stringify(p))}catch(e){}renderTopo()}
 const pend={};let timer=null,ultimoSalvo=null,erroSalvo=null;
@@ -337,7 +351,7 @@ function inicio(){
   <h1>Fichas dos escritórios e das unidades guardiãs</h1>
   <p class="lead">Cada escritório regional preenche a Ficha do Escritório Regional (Formulário A). Cada unidade guardiã consolida o seu eixo na Ficha da Unidade Guardiã (Formulário B). A UIEO acompanha o andamento e confere as fichas no painel.</p>
   </section>
-  ${semBanco?`<div class="aviso err">Este acesso não conseguiu abrir o banco de dados. Abra o sistema pelo link do Claude, com a conta da organização, para preencher e salvar as fichas.</div>`:""}
+  ${semBanco?`<div class="aviso err">Este acesso não conseguiu abrir o banco de dados. Abra o sistema pelo link do Claude, com a conta da organização, para preencher e salvar as fichas.</div>`:""}${modoLocal?`<div class="aviso">Versão de demonstração: as fichas preenchidas aqui ficam salvas apenas neste navegador e não são enviadas à UIEO.</div>`:""}
   <div class="resumo">
     <div class="num"><b>${envA}/12</b><span>fichas de escritório enviadas</span></div>
     <div class="num"><b>${apA}/12</b><span>fichas de escritório aprovadas</span></div>
@@ -368,7 +382,7 @@ function visaoRegional(){
   const env=ERS.filter(([i])=>["enviada","aprovada"].includes(A[i]?.status)).length,ap=ERS.filter(([i])=>A[i]?.status==="aprovada").length,dev=ERS.filter(([i])=>A[i]?.status==="devolvida").length;
   $("#app").innerHTML=`<p class="eb">Visão regional · Formulário A</p><h1>Escritórios regionais</h1>
   <p class="lead">Cada escritório abre a sua ficha, preenche o Raio-X do Território, os números de cada eixo e os destaques, e envia à UIEO. A situação de cada parte aparece no cartão.</p>
-  ${semBanco?`<div class="aviso err">Este acesso não conseguiu abrir o banco de dados. Abra o sistema pelo link do Claude, com a conta da organização.</div>`:""}
+  ${semBanco?`<div class="aviso err">Este acesso não conseguiu abrir o banco de dados. Abra o sistema pelo link do Claude, com a conta da organização.</div>`:""}${modoLocal?`<div class="aviso">Versão de demonstração: as fichas preenchidas aqui ficam salvas apenas neste navegador e não são enviadas à UIEO.</div>`:""}
   <div class="resumo"><div class="num"><b>${env}/12</b><span>fichas enviadas</span></div><div class="num"><b>${ap}/12</b><span>fichas aprovadas</span></div><div class="num"><b>${dev}</b><span>fichas devolvidas</span></div></div>
   <div class="cartoes">${ERS.map(([er,nome])=>{const a=A[er]||{};const p=progressoA(er);const c=a.conf||{};
     const mini=[["Raio-X",c.raiox?.status],...EIXOS_ER.map(e=>[EIXOS[e].sigla,c.blocos?.[e]?.status])].map(([l,s])=>`<span class="mini-st" title="${esc(l)}: ${esc(ST[s||"vazia"])}"><i class="c-${esc(s||"vazia")}"></i>${esc(l)}</span>`).join("");
@@ -387,7 +401,7 @@ function visaoEstadual(){
   const envA=ERS.filter(([i])=>["enviada","aprovada"].includes(A[i]?.status)).length;
   $("#app").innerHTML=`<p class="eb">Visão estadual · Formulário B</p><h1>Áreas estaduais</h1>
   <p class="lead">Cada unidade guardiã confere os blocos do seu eixo nas fichas dos escritórios, consolida os indicadores, relata os programas de 2026 e escreve a análise do eixo. A UIEO acompanha tudo no painel e aprova as fichas.</p>
-  ${semBanco?`<div class="aviso err">Este acesso não conseguiu abrir o banco de dados. Abra o sistema pelo link do Claude, com a conta da organização.</div>`:""}
+  ${semBanco?`<div class="aviso err">Este acesso não conseguiu abrir o banco de dados. Abra o sistema pelo link do Claude, com a conta da organização.</div>`:""}${modoLocal?`<div class="aviso">Versão de demonstração: as fichas preenchidas aqui ficam salvas apenas neste navegador e não são enviadas à UIEO.</div>`:""}
   <div class="resumo"><div class="num"><b>${envA}/12</b><span>escritórios já enviaram</span></div><div class="num"><b>${env}/6</b><span>fichas das áreas enviadas</span></div><div class="num"><b>${ap}/6</b><span>fichas das áreas aprovadas</span></div></div>
   <div class="cartoes">${Object.entries(EIXOS).map(([e,E])=>{const b=B[e]||{};
     const conf=ERS.filter(([er])=>A[er]?.conf?.blocos?.[e]?.status==="aprovado").length,afazer=ERS.filter(([er])=>A[er]?.status==="enviada"&&A[er]?.conf?.blocos?.[e]?.status==="conferir").length;
@@ -829,11 +843,11 @@ function atualizar(){
 function receber(col,mapa,s){s.docs.forEach(d=>{const o=structuredClone(d.data());const p=pend[col+"/"+d.id];if(p)for(const c in p)setp(o,c,p[c]);mapa[d.id]=o});atualizar()}
 async function iniciar(){
   render();
-  let c=window.claude;for(let i=0;!c?.use&&i<20;i++){await new Promise(r=>setTimeout(r,250));c=window.claude}
-  try{if(!c?.use){semBanco=true;render();return}
+  let c=window.claude;for(let i=0;!c?.use&&i<(window.top===window?0:20);i++){await new Promise(r=>setTimeout(r,250));c=window.claude}
+  try{if(!c?.use){db=bancoLocal();modoLocal=true}else{
     [db,user,downloads]=await Promise.all([c.use("db"),c.use("user"),c.use("downloads")]);
     if(user)uid=await user.id();
-    if(!db){semBanco=true;render();return}
+    if(!db){semBanco=true;render();return}}
     db.collection("fichasA").onSnapshot(s=>{carregadoA=true;receber("A",A,s)},()=>{semBanco=true;render()});
     db.collection("fichasB").onSnapshot(s=>{carregadoB=true;receber("B",B,s)},()=>{});
     db.collection("fichasC").onSnapshot(s=>{receber("C",C,s)},()=>{});
