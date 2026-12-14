@@ -21,7 +21,7 @@ Central de materiais produzidos para o Relatório de Gestão 2026 do Sebrae Cear
 
 ## Sistema de Fichas
 
-O sistema foi feito para rodar como página do Claude, que fornece o banco de dados e o login. Aberto fora do Claude (por exemplo, no GitHub Pages), ele mostra as telas, mas não salva fichas. O guia em [`sistema-fichas/README.md`](sistema-fichas/README.md) explica como replicá-lo.
+O sistema abre direto no site: https://gabrielrammos.github.io/relatorio-gestao-2026-sebrae-ce/sistema-fichas/. Nessa versão de demonstração, as fichas ficam salvas apenas no navegador de quem preenche e não são compartilhadas. A coleta oficial, com banco de dados compartilhado e login, usa a versão publicada no Claude. O guia em [`sistema-fichas/README.md`](sistema-fichas/README.md) explica como replicá-lo.
 
 ## Base normativa
 
